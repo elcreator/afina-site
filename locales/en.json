@@ -1,0 +1,304 @@
+{
+  "title": "aFina | Financial integrations for Evolution CMS",
+  "skip": "Skip to content",
+  "menu": "Menu",
+  "language": "Language",
+  "theme": "Theme",
+  "themes": [
+    "System",
+    "Light",
+    "Dark"
+  ],
+  "nav": {
+    "integrations": "Integrations",
+    "workflows": "Use cases",
+    "architecture": "Architecture",
+    "demos": "Demos",
+    "developers": "Developers"
+  },
+  "eyebrow": "Open source for Evolution CMS",
+  "headline": "Connect payments, accounting and",
+  "accent": "business systems.",
+  "intro": "Connect your Evolution CMS shop to payment and invoicing services. If Dolibarr goes offline, customers can still pay through Stripe while the shop queues orders for export.",
+  "explore": "Explore integrations",
+  "try": "Try the demos",
+  "github": "View on GitHub",
+  "graphic": "aFina connects a shop, Stripe, business software, invoices, subscriptions and gift cards. Select a tile to explore its package.",
+  "catalog": "Integration catalog",
+  "search": "Search integrations",
+  "all": "All",
+  "groups": {
+    "core": "Core",
+    "payments": "Payments",
+    "business": "Accounting & ERP",
+    "documents": "Invoicing",
+    "access": "Memberships",
+    "commerce": "Vouchers",
+    "creators": "Donations",
+    "tools": "Demos & tools"
+  },
+  "matching": "Matching repositories",
+  "empty": "No matching repositories. Try a service or package name.",
+  "reset": "Clear filters",
+  "details": "Package details",
+  "early": "Early development · Not ready for production",
+  "series": "Early 0.1 series · Test before use",
+  "demo": "Local demo",
+  "media": "Shared media",
+  "license": "License",
+  "unknown": "Unverified",
+  "tag": "Tag",
+  "release": "Release",
+  "docs": "Documentation",
+  "implementation": "Source code",
+  "tests": "Unit tests",
+  "privacy": "Search and filters run in your browser. The theme preference is stored locally. External links and videos open on third-party sites. Your host may keep access logs.",
+  "clip": "Watch video",
+  "issues": "Issues",
+  "install": "Install",
+  "copy": "Copy command",
+  "copied": "Copied",
+  "failure": "Select and copy the command manually.",
+  "compare": "Compare capabilities",
+  "review": "Review scope",
+  "reviewText": "aFina connects services. You still need accounting software or an ERP. It cannot replace 1C/BAS, and no direct connector to either was verified. Features reflect the linked source snapshots. Tags may differ. Test with your own accounts and tax rules.",
+  "packages": {
+    "aFina": [
+      "Coordinate payments, refunds and legal documents across services.",
+      "Keep payment events, delivery attempts and document history together. Review unmatched receipts and retry failed deliveries. Install a provider for checkout and a connector for invoicing. Pin tested versions as APIs can change."
+    ],
+    "aFinaStripe": [
+      "Accept cards and euro SEPA Direct Debit with Stripe Checkout.",
+      "Verified webhooks confirm payments. SEPA confirmation can take time. Issue full or partial refunds. Subscription checkout accepts cards only. Plan changes require a single priced item. Optional balance checks need extra Stripe permissions."
+    ],
+    "aDolibarr": [
+      "Export fully paid orders to Dolibarr as sales orders.",
+      "Look up sales orders by external reference, check VAT and totals, and flag changes. The connector reads linked invoices, payments and credits. Your team issues invoices in Dolibarr. Other ERP records do not automatically sync."
+    ],
+    "aZoho": [
+      "Send invoices and customer payments to Zoho Books.",
+      "The project reports live checks for euro invoices and full payments in one EU organization. Other paths use simulations. Poll invoice status and register documents. Refund credit notes default to off. Requires PHP BCMath."
+    ],
+    "aFinaFakturoid": [
+      "Issue Czech invoices, proformas and tax documents in Fakturoid.",
+      "Post payments and follow invoices via webhooks or polling. Proformas start manually by default. A second correction for the same invoice needs review. Some API behavior is simulated."
+    ],
+    "aFinaEfaktura": [
+      "Send Slovak business and public-sector invoices via efaktura.sk and Peppol.",
+      "Check eligibility and send through the service’s Peppol access point. Track status and issue linked credit notes. Verify routing and tax rules with your adviser. Sandbox tests cannot establish compliance."
+    ],
+    "aFinaSubscriptions": [
+      "Track paid periods, plan changes and cancellations.",
+      "Open checkout and request refunds through a compatible provider. Keep a period record or create an sCommerce order. Other packages use membership levels and allowances to grant access."
+    ],
+    "aPaywall": [
+      "Gate articles, courses and signed downloads by membership level.",
+      "Map levels to Evolution user groups, show teasers and revoke purchased rights after a refund. The level and health tools are read-only."
+    ],
+    "aVoucher": [
+      "Sell gift cards and apply promotional discounts in sCommerce.",
+      "Email codes after full payment, combine up to three gift cards and credit balances back on cancellation. Gift card checkout and promo codes need sCommerce 1.4.2+ and PHP 8.4 or later in the 8.x series."
+    ],
+    "aFinaKoFi": [
+      "Record Ko-fi donations, memberships and shop payments.",
+      "Verify the notification token and recover missing payment facts from CSV. Ko-fi does not report refunds, fees or cancellations here. CSV cannot restore subscription state."
+    ],
+    "aFinaBuymeacoffee": [
+      "Receive signed Buy Me a Coffee notifications.",
+      "Record reported payments and refunds for donations, extras, commissions and wishlist items. Track membership changes. Checkout, billing and refund decisions stay with the service."
+    ],
+    "evo-shop-demo": [
+      "Run a shop with mock checkout and a local Dolibarr instance.",
+      "Explore signed payments, gift card emails, refunds and ERP recovery in Docker."
+    ],
+    "evo-saas-demo": [
+      "Explore paid content at a local photography school.",
+      "Compare access tiers, buy a download and exercise Stripe Billing separately with the mock clock."
+    ],
+    "videoassets": [
+      "Find shared recordings used in package documentation.",
+      "This repository hosts media only. Earlier recordings may show previous MCP tool names."
+    ]
+  },
+  "workTitle": "What happens after checkout?",
+  "cases": [
+    [
+      "The ERP goes offline",
+      "A customer can still pay. The shop records the payment while the Dolibarr export waits. The worker probes the ERP and resumes delivery when it responds."
+    ],
+    [
+      "An export runs twice",
+      "If a worker stops after creating a Dolibarr sales order, the next attempt looks it up by ref_ext. The connector checks the order totals before completing the export."
+    ],
+    [
+      "A customer requests a refund",
+      "Stripe can return all or part of a payment. A Dolibarr cancellation also needs a cancelled and fully refunded shop order. The validated ERP order must still qualify, with no invoice, shipment or stock movement on validation."
+    ],
+    [
+      "A subscription unlocks a feature",
+      "aFinaSubscriptions publishes MembershipLevelChanged and allowance events. Your SaaS application decides which features and usage limits that level grants."
+    ],
+    [
+      "A reader becomes a member",
+      "aPaywall maps the new level to Evolution user groups. On the next request the reader can see the full article in place of its teaser."
+    ],
+    [
+      "A shopper redeems a gift card",
+      "aVoucher emails the code after full payment. At checkout it reserves the available balance and records redemption as a payment. A promo code reduces the price before tax."
+    ],
+    [
+      "An agent investigates a delay",
+      "An authorized eMCP client with afina_view can inspect afina.delivery.list. Approving a refund needs afina_refund, enabled write and destructive tools, the corresponding token scopes and explicit confirmation."
+    ]
+  ],
+  "reliable": "One payment during an ERP outage",
+  "scenario": "Follow scenario 3",
+  "steps": [
+    [
+      "Payment captured",
+      "The shop demo charges €52.30 for a candle and cushion on the Stripe mock. aFinaStripe verifies the signed webhook. aFina records a capture and publishes PaymentCaptured."
+    ],
+    [
+      "Export paused",
+      "The sCommerce ledger shows zero outstanding. The Dolibarr consumer reports an outage, so aFina pauses it without exhausting retry attempts."
+    ],
+    [
+      "Order exported",
+      "The demo probes once a minute. After recovery the worker resumes and aDolibarr finds or creates one validated sales order using the external reference."
+    ]
+  ],
+  "mechanics": [
+    [
+      "Durable events and retries",
+      "The outbox writes an event and one delivery per subscriber in the same database transaction. A rollback removes both. A worker retries transient errors with capped exponential backoff and jitter. Permanent failures and exhausted retries need review."
+    ],
+    [
+      "Recovery and idempotency",
+      "A worker may repeat a delivery after a crash. Consumers must handle repeats. For the same operation key and request, aFina reuses the saved result and rejects conflicting requests. Stripe can look up a lost Checkout response. Unresolved outcomes may need review."
+    ],
+    [
+      "Reconciliation and audit",
+      "Refund checks depend on provider support and configured time limits. Optional Stripe settlement reads compare daily opening balances plus movements with closing balances per currency. Differences go to review. Tests used a simulated account. Bank deposit matching is outside this check."
+    ]
+  ],
+  "auditTrail": "To investigate a disputed change, trace the operation by its correlation ID and actor. aFina records who changed a delivery through MCP and the reason they gave.",
+  "archTitle": "How the packages connect",
+  "archHint": "Select a component to see how data moves through it.",
+  "nodes": [
+    [
+      "Evolution CMS",
+      "The CMS hosts your application and discovers Composer packages. The optional sCommerce adapter exposes orders, customers and products."
+    ],
+    [
+      "Shop or SaaS",
+      "Applications provide order data and consume events. The shop ledger and ERP export each receive their own delivery."
+    ],
+    [
+      "Authorized MCP clients",
+      "An eMCP token identifies the manager. Each tool checks permissions before returning a filtered result or requesting a change."
+    ],
+    [
+      "aFina",
+      "aFina stores connections, events and operations. Its optional Finance layer coordinates checkout, captures and refunds through installed providers."
+    ],
+    [
+      "Payments",
+      "Stripe opens hosted Checkout. Verified notifications flow back to Finance. Creator connectors publish payment facts from notifications."
+    ],
+    [
+      "Accounting & ERP",
+      "aDolibarr exports fully paid orders. aZoho routes invoices and customer payments to a Zoho Books organization."
+    ],
+    [
+      "Legal documents",
+      "Fakturoid and efaktura.sk issue documents externally and record references and corrections in aFina."
+    ],
+    [
+      "Subscriptions & access",
+      "aFinaSubscriptions uses the recurring provider contract. aPaywall consumes membership changes and controls content access."
+    ],
+    [
+      "Gift cards",
+      "aVoucher issues codes for paid units and posts redemptions as internal payments through Finance."
+    ]
+  ],
+  "matrix": "Capability comparison",
+  "matrixHint": "Each row describes the reviewed connector, not everything its service offers. Limited means a dependency, an opt-in feature or a narrower workflow. A question mark means support was not verified. Implementation does not establish production readiness.",
+  "caps": {
+    "checkout": "Checkout",
+    "refunds": "Issue refunds",
+    "refundEvents": "Refund handling",
+    "recurring": "Billing",
+    "webhooks": "Webhooks",
+    "sync": "Data export",
+    "invoices": "Issue invoices",
+    "credit": "Issue credit notes",
+    "peppol": "Peppol",
+    "documents": "Document register",
+    "settlement": "Settlements",
+    "reconcile": "Reconciliation",
+    "mcp": "MCP",
+    "access": "Access"
+  },
+  "states": [
+    "Implemented",
+    "Limited",
+    "Unsupported",
+    "Unverified"
+  ],
+  "package": "Package",
+  "matrixNote": "Only a payment provider sends money back. Other packages can handle a refund by recording a notification, correcting a document, revoking access or restoring a balance. The document register stores evidence from the issuer. Export covers selected records. MCP indicates package-specific tools.",
+  "demoTitle": "Try both demos locally",
+  "demoIntro": "Use Docker with Compose v2 and network access to GitHub, Packagist and Docker Hub. On Windows run the scripts in Git Bash. The first run builds, seeds and verifies the site and prints local sign-ins. Both demos use simulated payments.",
+  "shop": [
+    "eCommerce",
+    "Buy home goods at Hearth & Co. Follow the payment from Stripe’s local checkout to Dolibarr, inspect gift cards in Mailpit and try the MCP Inspector.",
+    "6 GB free · Ports 8621–8628"
+  ],
+  "saas": [
+    "SaaS & memberships",
+    "Explore Frame & Light as a Free, Silver or Gold reader. Buy a course and refund it to revoke access. The storefront sells one-time products. Run bin/demo.sh billing to test subscription renewals separately.",
+    "4 GB free · Ports 8631 and 8634–8637"
+  ],
+  "preview": "Preview rendered from the demo templates",
+  "videos": "Shop recordings",
+  "developerTitle": "Build on aFina",
+  "developer": [
+    [
+      "Install in Evolution CMS",
+      "From the site’s core directory, install with Composer and run migrations as the site user. Requires Evolution CMS ^3.5.9 and PHP ^8.3 with JSON, mbstring, OpenSSL and PDO. Use MySQL, MariaDB or PostgreSQL. The optional sCommerce adapter needs sCommerce ^1.4.2 and PHP ^8.4."
+    ],
+    [
+      "Add a provider or connector",
+      "Register a PaymentProviderInterface implementation and manifest with ProviderRegistry. Add WebhookPaymentProvider for notifications, Refundable for refunds and RecurringProvider for billing. Dolibarr uses ConnectorInterface for connection health."
+    ],
+    [
+      "Handle durable events",
+      "Run php artisan schedule:run every minute and php artisan afina:deliver separately via cron or a supervisor. Register an EventSubscriberInterface with SubscriptionRegistry. Give each consumer a stable ID and deduplicate side effects by event ID."
+    ],
+    [
+      "Run the kernel tests",
+      "From the kernel checkout, point EVO_CORE_PATH_TEST at an Evolution 3.5.x core with development dependencies and Pest 4. Use synthetic data for webhook replay, timeouts and duplicate delivery tests."
+    ],
+    [
+      "Authorize MCP tools",
+      "Install evolution-cms/emcp. Start with afina.health and read access. Writes need enabled tools and mcp:write. Destructive calls also need mcp:destructive and the destructive switch. Grant afina_capture and afina_refund separately, even for administrators. Protect tokens and the key used to encrypt connection secrets."
+    ]
+  ],
+  "guides": [
+    "Installation",
+    "Finance contracts",
+    "Event delivery",
+    "Testing guide",
+    "MCP permissions"
+  ],
+  "partners": "For integration partners",
+  "partnerCopy": "Payment providers can implement checkout and refund contracts once. Accounting and ERP vendors can share a connector across shops that use the same order contract. Agencies can reuse delivery and review tools while configuring accounts, product mappings and tax rules for each client.",
+  "contribute": "Open-source community",
+  "contributeCopy": "Report reproducible bugs on the package’s issue tracker. For aFina, add tests, sign off each commit with git commit -s and open a pull request. The Composer packages listed here use GPL-3.0-or-later. Check demo and media licenses separately.",
+  "security": "Report aFina vulnerabilities privately through GitHub’s Security tab with fictional data. Only the latest commit on the default branch receives security fixes. Check each connector’s own policy.",
+  "policy": "Security policy",
+  "guide": "Contribution guide",
+  "repositories": "All repositories",
+  "top": "Back to top"
+}

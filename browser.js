@@ -1,0 +1,73 @@
+import {createRequire} from 'node:module'
+import assert from 'node:assert/strict'
+import {existsSync,mkdirSync} from 'node:fs'
+
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_PATH || 'playwright')
+const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||undefined})
+const base=process.env.PREVIEW_URL||'http://127.0.0.1:8640'
+mkdirSync('tmp',{recursive:true})
+try {
+ for(const lang of ['en','uk']){
+  if(!existsSync('locales/'+lang+'.json'))continue
+  const p=await browser.newPage({colorScheme:'light'})
+  p.setDefaultTimeout(4000)
+  const errors=[]
+  p.on('pageerror',e=>errors.push(e.message))
+  p.on('requestfailed',req=>{
+   if(req.failure()?.errorText!=='net::ERR_ABORTED') errors.push(req.url()+' '+req.failure()?.errorText)
+  })
+  p.on('response',res=>{if(res.status()>=400) errors.push(res.url())})
+  p.on('request',req=>{
+   if(new URL(req.url()).origin!==new URL(base).origin) errors.push('Unexpected external request '+req.url())
+  })
+  await p.goto(base+(lang==='en'?'/':'/uk/'))
+  for (const width of [1440,1024,768,390,320]){
+   await p.setViewportSize({width,height:960})
+   await p.screenshot({path:'tmp/'+lang+width+'.png'})
+   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+width)
+  }
+  await p.click('#menu')
+  assert.ok(await p.locator('nav a').first().evaluate(a=>a===document.activeElement))
+  await p.keyboard.press('Escape')
+  assert.equal(await p.locator('#menu').getAttribute('aria-expanded'),'false')
+  await p.keyboard.press('Enter')
+  await p.click('nav a')
+  const matrix=p.locator('#matrix .scroll')
+  await matrix.focus()
+  await p.keyboard.press('ArrowRight')
+  await p.waitForFunction(()=>document.querySelector('#matrix .scroll').scrollLeft>0)
+  await p.locator('#matrix a[href="#aDolibarr"]').click()
+  await p.waitForSelector('#aDolibarr details[open]')
+  await p.click('[data-group="payments"]')
+  assert.equal(await p.locator('.card:visible').count(),1)
+  await p.fill('#search','noresult!')
+  await p.click('#empty button')
+  await p.fill('#search','zoho books')
+  assert.equal(await p.locator('.card:visible').count(),1)
+  await p.click('a.tile[href="#aFinaStripe"]')
+  await p.waitForSelector('#aFinaStripe details[open]')
+  await p.click('[data-node="7"]')
+  assert.ok(await p.isVisible('#node-7'))
+  await p.reload()
+  assert.ok(await p.isVisible('#node-7'))
+  await p.click('#theme summary')
+  await p.click('[data-theme-choice="dark"]')
+  await p.setViewportSize({width:1280,height:940})
+  await p.evaluate(()=>window.scrollTo(0,0))
+  await p.screenshot({path:'tmp/'+lang+'dark.png'})
+  assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),'dark')
+  await p.click('#theme summary')
+  await p.click('[data-theme-choice="system"]')
+  for(const colorScheme of ['dark','light']){
+   await p.emulateMedia({colorScheme})
+   assert.equal(await p.evaluate(()=>getComputedStyle(document.documentElement).colorScheme),colorScheme)
+  }
+  await p.locator('#demos').scrollIntoViewIfNeeded()
+  await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
+  await p.locator('#demos').screenshot({path:'tmp/'+lang+'demos.png'})
+  await p.locator('#architecture').screenshot({path:'tmp/'+lang+'arch.png'})
+  assert.deepEqual(errors,[])
+  console.log(lang,'responsive and interaction checks passed')
+  await p.close()
+ }
+} finally {await browser.close()}

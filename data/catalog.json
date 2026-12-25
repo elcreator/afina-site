@@ -1,0 +1,218 @@
+{
+  "aFina": {
+    "group": "core",
+    "icon": "stack",
+    "video": "03-card-payment",
+    "yes": [
+      "webhooks",
+      "documents",
+      "mcp"
+    ],
+    "partial": [
+      "checkout",
+      "refunds",
+      "recurring",
+      "settlement",
+      "sync",
+      "reconcile",
+      "refundEvents"
+    ],
+    "no": [
+      "invoices",
+      "credit",
+      "peppol"
+    ]
+  },
+  "aFinaStripe": {
+    "group": "payments",
+    "icon": "stripe",
+    "service": "Stripe",
+    "video": "03-card-payment",
+    "yes": [
+      "checkout",
+      "refunds",
+      "recurring",
+      "webhooks",
+      "refundEvents"
+    ],
+    "partial": [
+      "settlement",
+      "reconcile"
+    ]
+  },
+  "aDolibarr": {
+    "group": "business",
+    "icon": "dolibarr",
+    "service": "Dolibarr",
+    "video": "37-dolibarr-sales-order",
+    "yes": [
+      "sync",
+      "mcp"
+    ],
+    "partial": [
+      "reconcile",
+      "refundEvents"
+    ],
+    "no": [
+      "refunds",
+      "invoices",
+      "credit"
+    ]
+  },
+  "aZoho": {
+    "group": "business",
+    "icon": "zoho",
+    "service": "Zoho Books",
+    "early": true,
+    "yes": [
+      "sync",
+      "invoices",
+      "documents"
+    ],
+    "partial": [
+      "credit",
+      "reconcile",
+      "refundEvents"
+    ],
+    "no": [
+      "refunds"
+    ]
+  },
+  "aFinaFakturoid": {
+    "group": "documents",
+    "icon": "receipt",
+    "service": "Fakturoid",
+    "country": "CZ",
+    "early": true,
+    "yes": [
+      "sync",
+      "invoices",
+      "webhooks",
+      "documents",
+      "mcp"
+    ],
+    "partial": [
+      "reconcile",
+      "refundEvents",
+      "credit"
+    ],
+    "no": [
+      "refunds"
+    ]
+  },
+  "aFinaEfaktura": {
+    "group": "documents",
+    "icon": "document",
+    "service": "efaktura.sk",
+    "country": "SK",
+    "early": true,
+    "yes": [
+      "sync",
+      "invoices",
+      "credit",
+      "webhooks",
+      "documents",
+      "mcp",
+      "peppol"
+    ],
+    "no": [
+      "refunds"
+    ],
+    "partial": [
+      "refundEvents"
+    ]
+  },
+  "aFinaSubscriptions": {
+    "group": "access",
+    "icon": "cycle",
+    "yes": [
+      "mcp"
+    ],
+    "partial": [
+      "recurring",
+      "refunds",
+      "access",
+      "checkout",
+      "refundEvents"
+    ]
+  },
+  "aPaywall": {
+    "group": "access",
+    "icon": "lock",
+    "yes": [
+      "access"
+    ],
+    "no": [
+      "refunds"
+    ],
+    "partial": [
+      "refundEvents",
+      "mcp"
+    ]
+  },
+  "aVoucher": {
+    "group": "commerce",
+    "icon": "gift",
+    "video": "05-buy-gift-card",
+    "yes": [
+      "mcp"
+    ],
+    "no": [
+      "refunds"
+    ],
+    "partial": [
+      "refundEvents",
+      "checkout"
+    ]
+  },
+  "aFinaKoFi": {
+    "group": "creators",
+    "icon": "coffee",
+    "service": "Ko-fi",
+    "yes": [
+      "webhooks"
+    ],
+    "partial": [
+      "reconcile"
+    ],
+    "no": [
+      "refunds",
+      "checkout",
+      "sync",
+      "recurring",
+      "refundEvents"
+    ]
+  },
+  "aFinaBuymeacoffee": {
+    "group": "creators",
+    "icon": "cup",
+    "service": "Buy Me a Coffee",
+    "yes": [
+      "webhooks"
+    ],
+    "no": [
+      "checkout",
+      "recurring",
+      "refunds"
+    ],
+    "partial": [
+      "refundEvents"
+    ]
+  },
+  "evo-shop-demo": {
+    "group": "tools",
+    "icon": "cart",
+    "video": "03-card-payment",
+    "demo": "shop"
+  },
+  "evo-saas-demo": {
+    "group": "tools",
+    "icon": "users",
+    "demo": "saas"
+  },
+  "videoassets": {
+    "group": "tools",
+    "icon": "video",
+    "video": "03-card-payment"
+  }
+}

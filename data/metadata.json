@@ -1,0 +1,62 @@
+{
+  "date": "2026-12-25",
+  "source": "github",
+  "repos": {
+    "aFina": {
+      "tag": "0.1.87",
+      "release": "0.1.87"
+    },
+    "aFinaStripe": {
+      "tag": "0.1.11",
+      "release": "0.1.11"
+    },
+    "aDolibarr": {
+      "tag": "0.1.11",
+      "release": "0.1.11"
+    },
+    "aZoho": {
+      "tag": "0.1.16",
+      "release": "0.1.16"
+    },
+    "aFinaFakturoid": {
+      "tag": "0.1.26",
+      "release": "0.1.26"
+    },
+    "aFinaEfaktura": {
+      "tag": "0.1.20",
+      "release": "0.1.20"
+    },
+    "aFinaSubscriptions": {
+      "tag": "0.1.11",
+      "release": "0.1.11"
+    },
+    "aPaywall": {
+      "tag": "0.1.15",
+      "release": "0.1.15"
+    },
+    "aVoucher": {
+      "tag": "0.1.12",
+      "release": "0.1.12"
+    },
+    "aFinaKoFi": {
+      "tag": "0.1.10",
+      "release": "0.1.10"
+    },
+    "aFinaBuymeacoffee": {
+      "tag": "0.1.6",
+      "release": "0.1.6"
+    },
+    "evo-shop-demo": {
+      "tag": "0.1.1",
+      "release": null
+    },
+    "evo-saas-demo": {
+      "tag": "0.1.4",
+      "release": null
+    },
+    "videoassets": {
+      "tag": null,
+      "release": null
+    }
+  }
+}

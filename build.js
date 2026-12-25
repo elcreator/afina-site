@@ -1,0 +1,158 @@
+import {readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync} from 'node:fs'
+import {icon,board,badge} from './art.js'
+
+const json=(file,reviver)=>JSON.parse(readFileSync(file,'utf8'),reviver)
+const catalog=json('data/catalog.json')
+const evidence=json('data/evidence.json')
+const sources=json('data/sources.json')
+const meta=json('data/metadata.json')
+const site=new URL(process.env.SITE_URL || 'http://localhost:8640')
+if(!['http:','https:'].includes(site.protocol)||site.username||site.password||site.pathname!=='/'||site.search||site.hash) throw Error('SITE_URL must be a site origin')
+const origin=site.origin
+const basePath=process.env.BASE_PATH||''
+if(basePath && (!/^\/[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*$/.test(basePath)||basePath==='/'||basePath.endsWith('/'))) throw Error('BASE_PATH must be an absolute path without a trailing slash')
+const asset=path=>basePath+'/'+path.replace(/^\//,'')
+if(process.env.NODE_ENV==='production' && !origin.startsWith('https://')) throw Error('Provide an HTTPS SITE_URL')
+const languages={en:['English','en_US'],uk:['Українська','uk_UA'],cs:['Čeština','cs_CZ'],sk:['Slovenčina','sk_SK'],pl:['Polski','pl_PL']}
+const langs=Object.fromEntries(Object.entries(languages).filter(([k])=>['en','uk'].includes(k)||existsSync('locales/'+k+'.json')).map(([k,[name]])=>[k,name]))
+const locales=Object.keys(langs).filter(k=>existsSync('locales/'+k+'.json'))
+if(process.env.NODE_ENV==='production' && locales.length!==Object.keys(langs).length) throw Error('Missing translation')
+const route=k=>basePath+(k==='en'?'/':'/'+k+'/')
+const gh=n=>'https://github.com/elcreator/'+n
+const topic='https://github.com/topics/evolution-cms-afina'
+const link=(url,label)=>`<a href="${url}">${label} ${icon('out',15)}</a>`
+const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const list=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('')
+const launch=n=>`git clone ${gh(n)}.git\ncd ${n}\nbin/demo.sh up`
+const symbols=['✓','◐','−','?']
+const developerCode=[
+'cd core\ncomposer require elcreator/afina\nphp artisan migrate',
+'app(ProviderRegistry::class)->registerProvider($manifest, $class);',
+`interface EventSubscriberInterface
+{
+    public function id(): string;
+    public function eventTypes(): array;
+    public function handle(IntegrationEvent $event): DeliveryOutcome;
+}`,
+'export EVO_CORE_PATH_TEST=/path/to/evolution/core\nphp8.3 "$EVO_CORE_PATH_TEST/vendor/pestphp/pest/bin/pest" --no-coverage --test-directory=tests/Unit tests/Unit'
+]
+const doc=(name,path)=>gh(name)+'/blob/'+sources[name].sha+'/'+path
+const docs=['README.md','docs/finance.md','docs/delivery.md','docs/development.md','docs/mcp.md']
+const packages=Object.keys(catalog).filter(n=>sources[n].composer)
+const state=(p,k)=>p.yes?.includes(k)?0:p.partial?.includes(k)?1:p.no?.includes(k)?2:3
+const wordmark=`<a class="brand" href="#top"><img width="34" height="34" alt="" src="${asset('mark.svg')}">aFina</a>`
+
+function page(lang){
+ const file='locales/'+lang+'.json'
+ const raw=json(file)
+ const t=json(file,(_,value)=>typeof value==='string'?esc(value):value)
+ const code=s=>`<div class="code"><pre tabindex="0"><code>${esc(s)}</code></pre><button aria-label="${t.copy}" title="${t.copy}" data-copy hidden>${icon('copy',17)}</button></div>`
+ const video=p=>link('https://raw.githubusercontent.com/elcreator/videoassets/main/evo-shop-demo/'+p.video+'.mp4',t.clip)
+ const button=(id,label,active)=>`<button type="button" data-group="${id}" aria-pressed="${active}">${label}</button>`
+ function card(n,p){
+  const [summary,more]=t.packages[n],src=sources[n],m=meta.repos[n]
+  const status=p.early?t.early:p.demo?t.demo:src.composer?t.series:t.media
+  const caps=Object.keys(raw.caps).filter(k=>state(p,k)<2).map(k=>raw.caps[k]).join(' · ')
+  const install=src.composer?'cd core\ncomposer require '+src.composer+'\nphp artisan migrate':p.demo?launch(n):''
+  return `<article class="card" id="${n}" data-category="${p.group}" data-search="${esc([n,p.service,p.country,raw.groups[p.group],...raw.packages[n],caps,src.composer].join(' '))}">
+   <div class="cardtop">${badge(p.icon)}<div><h3>${n}</h3><span>${p.service||t.groups[p.group]}${p.country?' · '+p.country:''}</span></div>
+   <a class="repo" href="${gh(n)}" aria-label="${n} · GitHub">${icon('out')}</a></div>
+   <p>${summary}</p>
+   ${p.early?`<small class="warn">${status}</small>`:''}
+   <details><summary>${t.details}<span class="sr"> · ${n}</span> ${icon('plus',17)}</summary>
+    <p>${more}</p>
+    <dl>${!p.early?`<dt>${t.review}</dt><dd>${status}</dd>`:''}
+    ${m.release?`<dt>${t.release}</dt><dd>${esc(m.release)}</dd>`:''}
+    ${m.tag && m.tag!==m.release?`<dt>${t.tag}</dt><dd>${esc(m.tag)}</dd>`:''}
+    ${src.sha?`<dt>${t.implementation}</dt><dd><code>${src.sha.slice(0,8)}</code></dd>`:''}
+    <dt>${t.license}</dt><dd>${src.license||t.unknown}</dd></dl>
+    ${install?`<strong>${t.install}</strong>${code(install)}`:''}
+    <div class="links">${link(gh(n),'GitHub')}${src.sha?link(doc(n,'README.md'),t.docs):''}${link(gh(n)+'/issues',t.issues)}
+    ${src.composer?link('https://packagist.org/packages/'+src.composer,'Packagist'):''}
+    ${src.composer?link(doc(n,'src/'+evidence[n][0]+'.php'),t.implementation)+link(doc(n,'tests/Unit/'+evidence[n][1]+'Test.php'),t.tests):''}
+    ${p.video?video(p):''}${p.demo?`<a href="#${p.demo}">${t.demo}</a>`:''}</div>
+   </details>
+  </article>`
+ }
+ const folds=(rows,group)=>rows.map(([h,p],i)=>`<details name="${group}" ${i?'':'open'}><summary>${h}${icon('plus')}</summary><p>${p}</p></details>`).join('')
+ function showcase(id){
+  const n='evo-'+id+'-demo',[title,desc,req]=t[id]
+  return `<article id="${id}"><figure><img loading="lazy" src="${asset(id+'.png')}" width="1180" height="580" alt="${title}"><figcaption>${t.preview}</figcaption></figure>
+  <h3>${title}</h3><p>${desc}</p><strong>${req}</strong>${code(launch(n))}
+  <div class="links">${link(gh(n),n)}${id==='shop'?link(doc(n,'docs/videos.md'),t.videos)+video(catalog[n]):''}</div></article>`
+ }
+ const here=origin+route(lang)
+ const schema={'@context':'https://schema.org','@type':'WebPage',name:raw.title,url:here,inLanguage:lang,description:raw.intro,
+ mainEntity:{'@type':'ItemList',itemListElement:packages.map((n,i)=>({'@type':'ListItem',position:i+1,item:{'@type':'SoftwareSourceCode',name:n,codeRepository:gh(n),programmingLanguage:'PHP',description:raw.packages[n][0],license:doc(n,'LICENSE')}}))}}
+ return `<!doctype html>
+<html lang="${lang}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'none'; style-src 'self' 'unsafe-inline'">
+<title>${t.title}</title><meta name="description" content="${t.intro}">
+<link rel="canonical" href="${here}">
+${locales.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin+route(k)}">`).join('')}
+<link rel="alternate" hreflang="x-default" href="${origin}/">
+<meta property="og:type" content="website"><meta property="og:site_name" content="aFina">
+<meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.intro}">
+<meta property="og:url" content="${here}"><meta property="og:image" content="${origin+asset('shop.png')}"><meta property="og:image:alt" content="${t.shop[0]} · ${t.preview}">
+<meta property="og:locale" content="${languages[lang][1]}">
+<link rel="icon" href="${asset('mark.svg')}"><script src="${asset('theme.js')}"></script><link rel="stylesheet" href="${asset('style.css')}"><script defer src="${asset('site.js')}"></script>
+<script type="application/ld+json">${JSON.stringify(schema).replaceAll('<','\\u003c')}</script>
+</head><body id="top">
+<a class="skip" href="#main">${t.skip}</a>
+<header><div class="wrap bar">${wordmark}
+<nav id="nav">${list(t.nav,(id,label)=>`<a href="#${id}">${label}</a>`)}</nav>
+<div class="tools">
+<details><summary aria-label="${t.language} · ${lang.toUpperCase()}">${icon('globe',17)}${lang.toUpperCase()}${icon('down',14)}</summary><div class="popup">
+${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'aria-current="page"':''}>${langs[k]}</a>`).join('')}</div></details>
+<details hidden id="theme"><summary aria-label="${t.theme}">${icon('light')}${icon('dark')}</summary>
+<div class="popup">${['system','light','dark'].map((k,i)=>`<button data-theme-choice="${k}">${icon(k,17)} ${t.themes[i]}</button>`).join('')}</div></details>
+<a class="git" href="${gh('aFina')}" aria-label="${t.github}">${icon('github',19)}<span>GitHub</span>${icon('out',15)}</a>
+<button id="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="${t.menu}">${icon('menu',24)}</button>
+</div></div></header>
+<main id="main">
+<div class="hero"><div class="wrap split">
+<div class="lead"><div class="eyebrow"><img alt="" width="24" height="24" src="${asset('evo.svg')}">${t.eyebrow}</div>
+<h1>${t.headline} <em>${t.accent}</em></h1><p>${t.intro}</p>
+<div class="actions"><a class="btn primary" href="#integrations">${t.explore} ${icon('arrow')}</a><a class="btn" href="#demos">${icon('play',18)}${t.try}</a></div></div>
+${board(t)}</div></div>
+<section id="integrations" class="tone"><div class="wrap">
+<div class="heading"><h2>${t.catalog}</h2><label hidden id="searchbox">${icon('search')}<input type="search" aria-label="${t.search}" placeholder="${t.search}" id="search"></label></div>
+<div class="filters" hidden>${button('all',t.all,true)}${list(t.groups,(k,s)=>button(k,s,false))}</div>
+<div role="status" class="sr" data-label="${t.matching}" id="matches"></div>
+<div class="grid">${list(catalog,card)}</div>
+<div id="empty" hidden><p>${t.empty}</p><button class="btn">${t.reset}</button></div>
+<div class="after"><p>${t.reviewText}</p><a href="#matrix">${t.compare} ${icon('arrow',17)}</a></div></div></section>
+<section id="workflows"><div class="wrap columns"><h2>${t.workTitle}</h2><div class="folds">${folds(t.cases,'cases')}</div></div></section>
+<section class="tone"><div class="wrap"><h2>${t.reliable}</h2>
+<ol>${t.steps.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+<div class="columns"><div>${code('bin/demo.sh dolibarr-stop\nbin/demo.sh order --items HOME-CANDLE:1,HOME-CUSHION:1\nbin/demo.sh dolibarr-start')}${link(doc('evo-shop-demo','docs/scenarios/03-dolibarr-unreachable.md'),t.scenario)}</div>
+<div class="folds">${folds(t.mechanics,'reliability')}<p class="audit">${t.auditTrail}</p></div></div></div></section>
+<section id="architecture"><div class="wrap"><h2>${t.archTitle}</h2><p>${t.archHint}</p>
+<div class="diagram">${[[0,1,2],[3],[4,5,6,7,8]].map(ids=>`<div>${ids.map(i=>`<a href="#node-${i}" data-node="${i}">${t.nodes[i][0]}</a>`).join('')}</div>`).join('')}</div>
+<div class="notes" aria-live="polite">${t.nodes.map(([h,p],i)=>`<p id="node-${i}"><strong>${h}</strong> ${p}</p>`).join('')}</div></div></section>
+<section id="demos" class="tone"><div class="wrap"><h2>${t.demoTitle}</h2><p>${t.demoIntro}</p><div class="pair">${showcase('shop')}${showcase('saas')}</div></div></section>
+<section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
+<div class="legend">${symbols.map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
+<div class="scroll" tabindex="0" role="region" aria-label="${t.matrix}"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
+<tbody>${packages.map(n=>`<tr><th scope="row"><a href="#${n}">${n}</a></th>${Object.keys(t.caps).map(k=>{
+ const i=state(catalog[n],k)
+ return `<td class="s${i}" title="${t.states[i]}"><span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span></td>`
+}).join('')}</tr>`).join('')}</tbody></table></div><p>${t.matrixNote}</p></div></section>
+<section class="tone" id="developers"><div class="wrap columns"><h2>${t.developerTitle}</h2><div class="folds">
+${t.developer.map(([h,p],i)=>`<details ${i?'':'open'}><summary>${h}${icon('plus')}</summary><p>${p}</p>${developerCode[i]?code(developerCode[i]):''}${link(doc('aFina',docs[i]),t.guides[i])}</details>`).join('')}</div></div></section>
+<section><div class="wrap pair"><div><h2>${t.partners}</h2><p>${t.partnerCopy}</p>${link(topic,t.repositories)}</div>
+<div><h2>${t.contribute}</h2><p>${t.contributeCopy}</p><p>${t.security}</p><div class="links">${link(doc('aFina','CONTRIBUTING.md'),t.guide)}${link(doc('aFina','SECURITY.md'),t.policy)}${link(gh('aFina')+'/issues',t.issues)}</div></div></div></section>
+</main><footer><div class="wrap bar">${wordmark}<a href="#top">${t.top}</a>${link(topic,t.github)}</div><p class="wrap">${t.privacy}</p></footer>
+<div role="status" id="feedback" data-ok="${t.copied}" data-error="${t.failure}"></div></body></html>`
+}
+rmSync('dist',{recursive:true,force:true})
+mkdirSync('dist',{recursive:true})
+cpSync('assets','dist',{recursive:true})
+for(const lang of locales){
+ mkdirSync('dist'+route(lang),{recursive:true})
+ writeFileSync('dist'+route(lang)+'index.html',page(lang))
+}
+writeFileSync('dist/robots.txt',`User-agent: *\nAllow: /\nSitemap: ${origin+asset('sitemap.xml')}\n`)
+writeFileSync('dist/sitemap.xml',`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${locales.map(k=>`<url><loc>${origin+route(k)}</loc></url>`).join('')}</urlset>`)

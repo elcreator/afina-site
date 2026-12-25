@@ -1,0 +1,13 @@
+{
+  "aFina": ["Capabilities/KernelCapabilities", "AccountingCapabilities"],
+  "aFinaStripe": ["StripeProvider", "ProviderSkeleton"],
+  "aDolibarr": ["Capabilities/DolibarrCapabilities", "InvoiceTrace"],
+  "aZoho": ["Refunds/RefundExporter", "RefundExport"],
+  "aFinaFakturoid": ["Refunds/Refunds", "Refunds"],
+  "aFinaEfaktura": ["Peppol/PeppolSender", "IssueSendPay"],
+  "aFinaSubscriptions": ["Subscriptions/Subscriptions", "Lifecycle"],
+  "aPaywall": ["Content/ContentGate", "AfinaSubscribers"],
+  "aVoucher": ["SCommerce/GiftCardCheckout", "SCommerceCheckout"],
+  "aFinaKoFi": ["Reconciliation/Reconciler", "Reconciliation"],
+  "aFinaBuymeacoffee": ["Payments/PaymentFactHandler", "PaymentFacts"]
+}

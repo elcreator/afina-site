@@ -1,0 +1,100 @@
+{
+  "aFina": {
+    "sha": "11e0b812789ebb3d6d7fa893c154d7dec1069584",
+    "tag": "0.1.87",
+    "composer": "elcreator/afina",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaStripe": {
+    "sha": "eadb026d91a86bbb369e0a7f1b0ae85cce4b5ae2",
+    "tag": "0.1.11",
+    "composer": "elcreator/afinastripe",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaSubscriptions": {
+    "sha": "d4679ad6b9c14899c0a30d8842d8f0346f43ce83",
+    "tag": "0.1.11",
+    "composer": "elcreator/afinasubscriptions",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaFakturoid": {
+    "sha": "53e75f725ac77d2a2d8b3009e85334ff293c9640",
+    "tag": "0.1.26",
+    "composer": "elcreator/afinafakturoid",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaEfaktura": {
+    "sha": "a7d4b39890d5ccb77245241360ab6971e5a2426d",
+    "tag": "0.1.20",
+    "composer": "elcreator/afinaefaktura",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaKoFi": {
+    "sha": "a13cecd8ac65c3a1b36e42c6124cf97ed2ec5bc8",
+    "tag": "0.1.10",
+    "composer": "elcreator/afinakofi",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aFinaBuymeacoffee": {
+    "sha": "7c7b182e266059934a6c0d572aa5b45513f141b3",
+    "tag": "0.1.6",
+    "composer": "elcreator/afinabuymeacoffee",
+    "license": "GPL-3.0-or-later",
+    "changelog": false
+  },
+  "aDolibarr": {
+    "sha": "0f459d51733000d4ad9b32dd695cd4ad16b564bc",
+    "tag": "0.1.11",
+    "composer": "elcreator/adolibarr",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aZoho": {
+    "sha": "ba5dd86fa0ff1559e26469c785e2bd0f01576b3f",
+    "tag": "0.1.16",
+    "composer": "elcreator/azoho",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aVoucher": {
+    "sha": "fc6e13b956c2151d455d464088af9175a3a1d33f",
+    "tag": "0.1.12",
+    "composer": "elcreator/avoucher",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "aPaywall": {
+    "sha": "adb6af745d8608343a54f6c4c5ab5d23916ed9a8",
+    "tag": "0.1.15",
+    "composer": "elcreator/apaywall",
+    "license": "GPL-3.0-or-later",
+    "changelog": true
+  },
+  "evo-shop-demo": {
+    "sha": "2bc4993c4d000e41203eb20d4325bed38bbf2062",
+    "tag": "0.1.1",
+    "composer": null,
+    "license": "GPL-3.0",
+    "changelog": false
+  },
+  "evo-saas-demo": {
+    "sha": "1ea04521879079a963ab0e84dc32c8a8f2a6b572",
+    "tag": "0.1.4",
+    "composer": null,
+    "license": "GPL-3.0",
+    "changelog": false
+  },
+  "videoassets": {
+    "sha": "dffe1b07de29664462ff29b504ba3198f44c2a3a",
+    "tag": null,
+    "composer": null,
+    "license": "MIT",
+    "changelog": false
+  }
+}

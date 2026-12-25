@@ -1,0 +1,89 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {readFileSync, existsSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
+
+const read = file => JSON.parse(readFileSync(file, 'utf8'))
+const catalog = read('data/catalog.json')
+const sources = read('data/sources.json')
+const evidence = read('data/evidence.json')
+const packages = Object.keys(catalog).filter(name => sources[name].composer)
+const columns = Object.keys(read('locales/en.json').caps)
+const providers = (cap, level = 'yes') => packages.filter(name => catalog[name][level]?.includes(cap)).sort()
+
+test('only published Composer packages have capability rows and evidence', () => {
+  assert.deepEqual(Object.keys(evidence).sort(), [...packages].sort())
+  for (const [name, row] of Object.entries(catalog)) {
+    const flags = ['yes','partial','no'].flatMap(level => row[level] ?? [])
+    assert.equal(new Set(flags).size, flags.length, name)
+    assert.ok(flags.every(flag => columns.includes(flag)), name)
+    assert.equal(Boolean(flags.length), packages.includes(name), name)
+    if (!packages.includes(name)) continue
+    assert.match(sources[name].sha, /^[a-f0-9]{40}$/)
+    assert.equal(sources[name].license,'GPL-3.0-or-later')
+    assert.equal(sources[name].composer, 'elcreator/' + name.toLowerCase())
+    assert.equal(evidence[name].length, 2)
+    for (const path of evidence[name]) assert.match(path, /^[a-zA-Z0-9/]+$/)
+  }
+})
+
+test('checkout and provider refunds stay separate from reactions to payments', () => {
+  for (const column of ['checkout','recurring','refunds']) assert.deepEqual(providers(column), ['aFinaStripe'])
+  assert.deepEqual(providers('refunds','partial'), ['aFina','aFinaSubscriptions'])
+  assert.ok(catalog.aFinaSubscriptions.partial.includes('checkout'))
+  assert.ok(catalog.aFinaBuymeacoffee.partial.includes('refundEvents'))
+  assert.ok(catalog.aFinaKoFi.no.includes('refundEvents'))
+  assert.deepEqual(providers('settlement'), [])
+  assert.deepEqual(providers('settlement','partial'), ['aFina','aFinaStripe'])
+})
+
+test('issuer, read-back and opt-in workflows have distinct boundaries', () => {
+  const issuers = ['aFinaEfaktura','aFinaFakturoid','aZoho']
+  assert.deepEqual(providers('invoices'), issuers)
+  for (const name of issuers) assert.equal(catalog[name].early, true)
+  for (const name of ['aDolibarr','aFina']) {
+    for (const cap of ['invoices','credit']) assert.ok(catalog[name].no.includes(cap))
+  }
+  assert.deepEqual(providers('peppol'), ['aFinaEfaktura'])
+  assert.ok(catalog.aZoho.partial.includes('credit'))
+  assert.ok(catalog.aPaywall.partial.includes('mcp'))
+})
+
+test('each locale renders the same ordered capabilities and source links', () => {
+  for (const lang of ['en','uk']) {
+    if (!existsSync('locales/'+lang+'.json')) continue
+    const t = read('locales/'+lang+'.json')
+    assert.deepEqual(Object.keys(t.caps), columns)
+    const page = readFileSync('dist/'+(lang==='en'?'':'uk/')+'index.html','utf8')
+    for (const text of [t.privacy, t.implementation, t.tests]) assert.ok(text && page.includes(text))
+    for (const name of packages) {
+      const {sha,composer} = sources[name]
+      const base = 'https://github.com/elcreator/'+name+'/blob/'+sha
+      const [source,unit] = evidence[name]
+      assert.ok(page.includes(base+'/src/'+source+'.php'))
+      assert.ok(page.includes(base+'/tests/Unit/'+unit+'Test.php'))
+      assert.ok(page.includes('cd core\ncomposer require '+composer+'\nphp artisan migrate'))
+    }
+    assert.match(page,/name="referrer" content="no-referrer"/)
+    assert.ok(t.reviewText.includes('1C/BAS'))
+    assert.ok(page.includes('Content-Security-Policy'))
+    assert.ok(page.includes("connect-src 'none'"))
+    assert.ok(!page.includes('&amp;amp;'))
+    const schema = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1])
+    assert.equal(schema.description,t.intro)
+    assert.deepEqual(schema.mainEntity.itemListElement.map(row=>row.item.description),packages.map(n=>t.packages[n][0]))
+    assert.ok(page.includes('php8.3 &quot;$EVO_CORE_PATH_TEST/vendor/pestphp/pest/bin/pest&quot; --no-coverage'))
+    for (const token of ['^3.5.9','^8.3','^1.4.2','^8.4','mcp:write','mcp:destructive','afina_refund','afina_capture','afina:deliver','schedule:run']) {
+      assert.ok(JSON.stringify(t.developer).includes(token), lang+' '+token)
+    }
+    assert.doesNotMatch(page,/<(?:script|img|iframe)\b[^>]*\bsrc="(?:https?:)?\/\//i)
+    assert.equal(page.match(/<td /g)?.length, packages.length * columns.length)
+  }
+})
+
+test('invalid deployment origins cannot produce misleading canonical URLs', () => {
+  for (const url of ['https://user@example.com','https://example.com/nested','data:,page']) {
+    const result = spawnSync(process.execPath,['build.js'],{env:{...process.env,SITE_URL:url},encoding:'utf8'})
+    assert.match(result.stderr,/SITE_URL must be a site origin/)
+  }
+})

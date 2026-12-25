@@ -1,0 +1,14 @@
+{
+  "name":"afina-site",
+  "private":true,
+  "type":"module",
+  "engines":{"node":">=22"},
+  "scripts":{
+    "build":"node build.js",
+    "sync":"node sync.js",
+    "test":"node --test --test-concurrency=1 test.js && node --test audit.test.js",
+    "links":"node links.js",
+    "preview":"node preview.js",
+    "browser":"node browser.js"
+  }
+}

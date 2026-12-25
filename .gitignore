@@ -1,0 +1,5 @@
+tmp/
+.taste-skill/
+dist/
+node_modules/
+.env
