@@ -60,12 +60,13 @@ test('build, localized data, SEO and internal targets',()=>{
   const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
   assert.equal(ids.length,new Set(ids).size)
   assert.ok(html.includes('class="back-to-top" href="#top" aria-label="'+data.top+'"'))
-  const sections=['audiences','use-cases','architecture','integrations','demos','developers','matrix']
+  const sections=['evolution','audiences','use-cases','architecture','integrations','demos','developers','matrix']
   assert.deepEqual(sections.map(id=>html.indexOf('id="'+id+'"')).slice().sort((a,b)=>a-b),sections.map(id=>html.indexOf('id="'+id+'"')))
   for(const id of ['use','build','extend']) assert.ok(ids.includes(id))
   assert.ok(!html.includes('data-node='))
   for(const path of ['docs/integration/payment-provider.md','docs/integration/accounting-erp.md','docs/integration/document-issuer.md','src/Delivery/EventSubscriberInterface.php','tests/Unit/ProviderSkeletonTest.php','tests/Unit/OrderExportTest.php']) assert.ok(html.includes(path))
   for(const name of names) assert.ok(ids.includes(name))
+  for(const href of ['https://evo.im/','https://github.com/evolution-cms/evolution','https://evo.im/team.html']) assert.ok(html.includes('href="'+href+'"'))
   for(const [tag] of html.matchAll(/<a\b[^>]*>/g)){
    const href=tag.match(/\bhref="([^"]+)"/)?.[1]
    assert.ok(href,tag)

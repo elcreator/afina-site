@@ -17,6 +17,13 @@
     "developers": "Developers"
   },
   "eyebrow": "Open source for Evolution CMS",
+  "evolution": {
+    "title": "Built for Evolution CMS",
+    "description": "Evolution CMS is an open-source PHP content management system. It provides the application runtime and manager where aFina packages are installed and operated.",
+    "website": "Evolution CMS website",
+    "source": "Evolution CMS on GitHub",
+    "team": "Meet the Evolution CMS team"
+  },
   "headline": "Connect payments, accounting and",
   "accent": "business systems.",
   "intro": "Connect your Evolution CMS shop to payment and invoicing services. If Dolibarr goes offline, customers can still pay through Stripe while the shop queues orders for export.",

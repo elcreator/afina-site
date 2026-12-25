@@ -30,6 +30,10 @@ for(const url of urls){
     local++
    }
   }
+ }else if(hostname==='github.com'&&owner==='evolution-cms'&&name==='evolution'){
+  assert.equal(pathname,'/evolution-cms/evolution')
+ }else if(hostname==='evo.im'){
+  assert.ok(['/','/team.html'].includes(pathname))
  }else if(hostname==='packagist.org'){
   assert.equal(owner,'packages')
   assert.ok(Object.values(sources).some(s=>s.composer===name+'/'+kind))

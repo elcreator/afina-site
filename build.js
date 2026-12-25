@@ -108,6 +108,11 @@ ${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'
 <h1>${t.headline} <em>${t.accent}</em></h1><p>${t.intro}</p>
 <div class="actions"><a class="btn primary" href="#integrations">${t.explore} ${icon('arrow')}</a><a class="btn" href="#demos">${icon('play',18)}${t.try}</a></div></div>
 ${board(t)}</div></div>
+<section id="evolution"><div class="wrap evolution-intro">
+<img src="${asset('evo.svg')}" width="72" height="72" alt="">
+<div><h2>${t.evolution.title}</h2><p>${t.evolution.description}</p>
+<div class="links">${link('https://evo.im/',t.evolution.website)}${link('https://github.com/evolution-cms/evolution',t.evolution.source)}${link('https://evo.im/team.html',t.evolution.team)}</div></div>
+</div></section>
 <section id="audiences" class="tone"><div class="wrap">
 <div class="section-intro"><h2>${t.architectureContent.audienceTitle}</h2><p>${t.architectureContent.audienceIntro}</p></div>
 <div class="audience-grid">${t.architectureContent.audiences.map(([title,role,body,first,second],i)=>`<article id="${['use','build','extend'][i]}"><p class="role">${role}</p><h3>${title}</h3><p>${body}</p><div class="links"><a href="#${['integrations','use-cases','developers'][i]}">${first} ${icon('arrow',17)}</a>${link([doc('aFina','README.md'),doc('aFina','docs/integration/scommerce-shop.md'),doc('aFina','docs/integration/payment-provider.md')][i],second)}</div></article>`).join('')}</div>
