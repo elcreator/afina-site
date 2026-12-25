@@ -24,19 +24,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const list=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('')
 const launch=n=>`git clone ${gh(n)}.git\ncd ${n}\nbin/demo.sh up`
 const symbols=['✓','◐','−','?']
-const developerCode=[
-'cd core\ncomposer require elcreator/afina\nphp artisan migrate',
-'app(ProviderRegistry::class)->registerProvider($manifest, $class);',
-`interface EventSubscriberInterface
-{
-    public function id(): string;
-    public function eventTypes(): array;
-    public function handle(IntegrationEvent $event): DeliveryOutcome;
-}`,
-'export EVO_CORE_PATH_TEST=/path/to/evolution/core\nphp8.3 "$EVO_CORE_PATH_TEST/vendor/pestphp/pest/bin/pest" --no-coverage --test-directory=tests/Unit tests/Unit'
-]
 const doc=(name,path)=>gh(name)+'/blob/'+sources[name].sha+'/'+path
-const docs=['README.md','docs/finance.md','docs/delivery.md','docs/development.md','docs/mcp.md']
 const packages=Object.keys(catalog).filter(n=>sources[n].composer)
 const state=(p,k)=>p.yes?.includes(k)?0:p.partial?.includes(k)?1:p.no?.includes(k)?2:3
 const wordmark=`<a class="brand" href="#top"><img width="34" height="34" alt="" src="${asset('mark.svg')}">aFina</a>`
@@ -99,7 +87,7 @@ ${locales.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin+route(k)}
 </head><body id="top">
 <a class="skip" href="#main">${t.skip}</a>
 <header><div class="wrap bar">${wordmark}
-<nav id="nav">${list(t.nav,(id,label)=>`<a href="#${id}">${label}</a>`)}</nav>
+<nav id="nav">${['workflows','architecture','integrations','demos','developers'].map(id=>`<a href="#${id==='workflows'?'use-cases':id}">${t.nav[id]}</a>`).join('')}</nav>
 <div class="tools">
 <details><summary aria-label="${t.language} · ${lang.toUpperCase()}">${icon('globe',17)}${lang.toUpperCase()}${icon('down',14)}</summary><div class="popup">
 ${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'aria-current="page"':''}>${langs[k]}</a>`).join('')}</div></details>
@@ -114,6 +102,17 @@ ${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'
 <h1>${t.headline} <em>${t.accent}</em></h1><p>${t.intro}</p>
 <div class="actions"><a class="btn primary" href="#integrations">${t.explore} ${icon('arrow')}</a><a class="btn" href="#demos">${icon('play',18)}${t.try}</a></div></div>
 ${board(t)}</div></div>
+<section id="audiences" class="tone"><div class="wrap">
+<div class="section-intro"><h2>${t.architectureContent.audienceTitle}</h2><p>${t.architectureContent.audienceIntro}</p></div>
+<div class="audience-grid">${t.architectureContent.audiences.map(([title,role,body,first,second],i)=>`<article id="${['use','build','extend'][i]}"><p class="role">${role}</p><h3>${title}</h3><p>${body}</p><div class="links"><a href="#${['integrations','use-cases','developers'][i]}">${first} ${icon('arrow',17)}</a>${link([doc('aFina','README.md'),doc('aFina','docs/integration/scommerce-shop.md'),doc('aFina','docs/integration/payment-provider.md')][i],second)}</div></article>`).join('')}</div>
+</div></section>
+<section id="use-cases"><div class="wrap"><h2>${t.architectureContent.useCasesTitle}</h2><div class="use-grid">${t.architectureContent.useCases.map(([title,body,label],i)=>`<article><h3>${title}</h3><p>${body}</p><a href="${i===2?doc('aFina','docs/integration/scommerce-shop.md'):'#'+['shop','saas'][i]}">${label} ${icon('arrow',17)}</a></article>`).join('')}</div></div></section>
+<section id="architecture" class="tone"><div class="wrap">
+<div class="section-intro"><h2>${t.architectureContent.title}</h2><p>${t.architectureContent.intro}</p></div>
+<div class="architecture-flow">${t.architectureContent.layers.map(([title,body],i)=>`<article class="architecture-layer layer-${i}"><span class="layer-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h3>${title}</h3><p>${body}</p></div></article>`).join('')}</div>
+<div class="relations"><h3>${t.architectureContent.linksTitle}</h3><dl>${t.architectureContent.relations.map(([title,body])=>`<div><dt>${title}</dt><dd>${body}</dd></div>`).join('')}</dl></div>
+<div class="workflow"><h3>${t.architectureContent.workflowTitle}</h3><p>${t.architectureContent.workflowIntro}</p><ol>${t.architectureContent.workflow.map(([number,title,body])=>`<li><span class="workflow-number" aria-hidden="true">${number}</span><div><h4>${title}</h4><p>${body}</p></div></li>`).join('')}</ol>${link(doc('evo-shop-demo','docs/scenarios/01-card-payment-to-dolibarr.md'),t.architectureContent.workflowLink)}</div>
+</div></section>
 <section id="integrations" class="tone"><div class="wrap">
 <div class="heading"><h2>${t.catalog}</h2><label hidden id="searchbox">${icon('search')}<input type="search" aria-label="${t.search}" placeholder="${t.search}" id="search"></label></div>
 <div class="filters" hidden>${button('all',t.all,true)}${list(t.groups,(k,s)=>button(k,s,false))}</div>
@@ -121,15 +120,21 @@ ${board(t)}</div></div>
 <div class="grid">${list(catalog,card)}</div>
 <div id="empty" hidden><p>${t.empty}</p><button class="btn">${t.reset}</button></div>
 <div class="after"><p>${t.reviewText}</p><a href="#matrix">${t.compare} ${icon('arrow',17)}</a></div></div></section>
-<section id="workflows"><div class="wrap columns"><h2>${t.workTitle}</h2><div class="folds">${folds(t.cases,'cases')}</div></div></section>
 <section class="tone"><div class="wrap"><h2>${t.reliable}</h2>
-<ol>${t.steps.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
+<ol>${t.steps.slice(1).map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join('')}</ol>
 <div class="columns"><div>${code('bin/demo.sh dolibarr-stop\nbin/demo.sh order --items HOME-CANDLE:1,HOME-CUSHION:1\nbin/demo.sh dolibarr-start')}${link(doc('evo-shop-demo','docs/scenarios/03-dolibarr-unreachable.md'),t.scenario)}</div>
 <div class="folds">${folds(t.mechanics,'reliability')}<p class="audit">${t.auditTrail}</p></div></div></div></section>
-<section id="architecture"><div class="wrap"><h2>${t.archTitle}</h2><p>${t.archHint}</p>
-<div class="diagram">${[[0,1,2],[3],[4,5,6,7,8]].map(ids=>`<div>${ids.map(i=>`<a href="#node-${i}" data-node="${i}">${t.nodes[i][0]}</a>`).join('')}</div>`).join('')}</div>
-<div class="notes" aria-live="polite">${t.nodes.map(([h,p],i)=>`<p id="node-${i}"><strong>${h}</strong> ${p}</p>`).join('')}</div></div></section>
 <section id="demos" class="tone"><div class="wrap"><h2>${t.demoTitle}</h2><p>${t.demoIntro}</p><div class="pair">${showcase('shop')}${showcase('saas')}</div></div></section>
+<section class="tone" id="developers"><div class="wrap">
+<div class="section-intro"><h2>${t.architectureContent.devTitle}</h2><p>${t.architectureContent.devIntro}</p></div>
+<div class="dev-grid">${t.architectureContent.devGroups.map(([title,body,...labels],i)=>{
+ const paths=[
+  [['aFina','README.md'],['aFina','docs/connections.md']],
+  [['aFina','docs/integration/scommerce-shop.md'],['aFina','docs/integration/subscriptions-saas.md'],['aFina','src/Delivery/EventSubscriberInterface.php'],['aFina','tests/Unit/SubscriptionRegistryTest.php']],
+  [['aFina','docs/integration/payment-provider.md'],['aFina','docs/integration/accounting-erp.md'],['aFina','docs/integration/document-issuer.md'],['aFinaStripe','src/StripeProvider.php'],['aFinaStripe','tests/Unit/ProviderSkeletonTest.php'],['aDolibarr','src/Orders/OrderExporter.php'],['aDolibarr','tests/Unit/OrderExportTest.php']]
+ ]
+ return `<article><h3>${title}</h3><p>${body}</p><div class="dev-links">${labels.map((label,j)=>link(doc(...paths[i][j]),label)).join('')}</div></article>`
+}).join('')}</div><div class="links">${link(doc('aFina','docs/development.md'),t.guides[3])}${link(doc('aFina','docs/mcp.md'),t.guides[4])}</div></div></section>
 <section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
 <div class="legend">${symbols.slice(0,3).map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
 <div class="scroll"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
@@ -137,8 +142,6 @@ ${board(t)}</div></div>
  const i=state(catalog[n],k)
  return `<td class="s${i}" title="${t.states[i]}" data-label="${t.caps[k]}"><span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span></td>`
 }).join('')}</tr>`).join('')}</tbody></table></div><p>${t.matrixNote}</p></div></section>
-<section class="tone" id="developers"><div class="wrap columns"><h2>${t.developerTitle}</h2><div class="folds">
-${t.developer.map(([h,p],i)=>`<details ${i?'':'open'}><summary>${h}${icon('plus')}</summary><p>${p}</p>${developerCode[i]?code(developerCode[i]):''}${link(doc('aFina',docs[i]),t.guides[i])}</details>`).join('')}</div></div></section>
 <section><div class="wrap pair"><div><h2>${t.partners}</h2><p>${t.partnerCopy}</p>${link(topic,t.repositories)}</div>
 <div><h2>${t.contribute}</h2><p>${t.contributeCopy}</p><p>${t.security}</p><div class="links">${link(doc('aFina','CONTRIBUTING.md'),t.guide)}${link(doc('aFina','SECURITY.md'),t.policy)}${link(gh('aFina')+'/issues',t.issues)}</div></div></div></section>
 </main><footer><div class="wrap bar">${wordmark}<a href="#top">${t.top}</a>${link(topic,t.github)}</div><p class="wrap">${t.privacy}</p></footer>

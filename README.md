@@ -52,7 +52,7 @@ Run `npm run sync` on a networked machine before a scheduled build or as a separ
 
 ## Browser verification
 
-With Playwright installed in a development environment, run `npm run browser` against the running preview. Set `PLAYWRIGHT_PATH` to a Playwright package directory and `CHROME_PATH` to an installed Chromium executable if needed. `PREVIEW_URL` overrides the server origin. Screenshots go in ignored `tmp/`. Checks cover navigation, keyboard focus, filtering, deep links, diagram selection, image decoding, light/dark/system switching and overflow at five widths. Manual screen reader and formal WCAG conformance audits are still appropriate before a public launch.
+With Playwright installed in a development environment, run `npm run browser` against the running preview. Set `PLAYWRIGHT_PATH` to a Playwright package directory and `CHROME_PATH` to an installed Chromium executable if needed. `PREVIEW_URL` overrides the server origin. Screenshots go in ignored `tmp/`. Checks cover navigation, keyboard focus, filtering, deep links, architecture content, image decoding, light/dark/system switching and overflow at five widths. Manual screen reader and formal WCAG conformance audits are still appropriate before a public launch.
 
 ## Media
 

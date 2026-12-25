@@ -85,7 +85,7 @@ test('each locale renders the same ordered capabilities and source links', () =>
     const schema = JSON.parse(page.match(/application\/ld\+json">(.+?)<\/script>/)[1])
     assert.equal(schema.description,t.intro)
     assert.deepEqual(schema.mainEntity.itemListElement.map(row=>row.item.description),packages.map(n=>t.packages[n][0]))
-    assert.ok(page.includes('php8.3 &quot;$EVO_CORE_PATH_TEST/vendor/pestphp/pest/bin/pest&quot; --no-coverage'))
+    assert.ok(page.includes('/docs/development.md'))
     for (const token of ['^3.5.9','^8.3','^1.4.2','^8.4','mcp:write','mcp:destructive','afina_refund','afina_capture','afina:deliver','schedule:run']) {
       assert.ok(JSON.stringify(t.developer).includes(token), lang+' '+token)
     }

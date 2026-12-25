@@ -300,5 +300,170 @@
   "policy": "Security policy",
   "guide": "Contribution guide",
   "repositories": "All repositories",
-  "top": "Back to top"
+  "top": "Back to top",
+  "architectureContent": {
+    "audienceTitle": "Choose your role",
+    "audienceIntro": "Install existing integrations, build an application, or connect a new financial service.",
+    "audiences": [
+      [
+        "Use aFina",
+        "For administrators, agencies and integrators",
+        "Choose packages for the workflows you need, install them in the Evolution CMS core, configure connections and mappings, and monitor deliveries in the manager.",
+        "Explore integrations",
+        "Installation guide"
+      ],
+      [
+        "Build with aFina",
+        "For application developers",
+        "Build a shop, membership site or custom service. Your application owns its customer experience, orders and access rules. Use aFina contracts and compatible modules for payments and events.",
+        "Explore use cases",
+        "Application integration guide"
+      ],
+      [
+        "Extend aFina",
+        "For connector developers and service vendors",
+        "Implement a payment provider, accounting connector, ERP integration or document issuer against the relevant contracts. Applications can use compatible integrations without each implementing the external API.",
+        "Explore contracts",
+        "Provider guide"
+      ]
+    ],
+    "useCasesTitle": "What can you build?",
+    "useCases": [
+      [
+        "A shop",
+        "The shop demo uses sCommerce orders, Stripe Checkout and aDolibarr. Gift cards come from aVoucher.",
+        "Explore the shop demo"
+      ],
+      [
+        "Paid content and memberships",
+        "The SaaS demo combines aPaywall with a store for one-off purchases. Membership tiers are assigned by an operator. Stripe subscription billing is exercised separately through a mock.",
+        "Explore the SaaS demo"
+      ],
+      [
+        "Your own application",
+        "Supply order data and respond to payment and membership events. Choose modules and connectors that implement the contracts your workflow needs.",
+        "Read the application guide"
+      ]
+    ],
+    "title": "How aFina fits your application",
+    "intro": "Evolution CMS runs the site and its administration. Your application defines the customer journey. aFina connects the financial work to providers and keeps delivery and recovery visible to operators.",
+    "layers": [
+      [
+        "Application runtime",
+        "Evolution CMS hosts the application, installed packages and manager. An application can use sCommerce for orders, or supply its own order integration."
+      ],
+      [
+        "Applications and reusable modules",
+        "A shop, SaaS service or publisher owns its interface and business rules. aFinaSubscriptions manages subscription state and publishes membership events. aPaywall controls content access. aVoucher issues and redeems codes. Each has its own dependencies."
+      ],
+      [
+        "Financial integration kernel",
+        "Applications use aFina order and event contracts. Finance coordinates payment providers. The kernel stores connections, events and deliveries, and tracks operations and document evidence. Consumers receive events independently."
+      ],
+      [
+        "Provider interfaces and connectors",
+        "aFinaStripe implements Finance payment and webhook contracts. aDolibarr consumes order and payment events and exports sales orders. Document issuers use their own integration contracts. Capabilities and dependencies differ by package."
+      ],
+      [
+        "External services",
+        "Connectors call the APIs of configured payment, ERP, accounting or invoicing services. For example, Stripe hosts Checkout and aDolibarr talks to Dolibarr. The service remains responsible for its own records."
+      ],
+      [
+        "Operations",
+        "Website administrators inspect connections, deliveries and reviews in the manager. Authorized eMCP clients can use scoped tools. Refund and capture permissions are separate. Workers and the scheduler must be running."
+      ]
+    ],
+    "linksTitle": "Follow the interfaces",
+    "relations": [
+      [
+        "Application dependency",
+        "Applications and modules integrate through order, payment and event contracts."
+      ],
+      [
+        "Provider interface",
+        "Finance calls an installed payment provider through its declared interfaces."
+      ],
+      [
+        "Event consumer",
+        "Subscribers process their own deliveries and must handle retries safely."
+      ],
+      [
+        "External API",
+        "A connector translates supported operations to its service and reads the relevant results."
+      ],
+      [
+        "Operational access",
+        "The manager and authorized MCP tools inspect or act on workflows according to permissions."
+      ]
+    ],
+    "workflowTitle": "A paid order, from checkout to ERP",
+    "workflowIntro": "The shop demo uses a local Stripe mock and Dolibarr. This sequence identifies who owns each step.",
+    "workflow": [
+      [
+        "1",
+        "Application",
+        "sCommerce creates the shop order and presents the payment choice."
+      ],
+      [
+        "2",
+        "aFina",
+        "Finance records the payment request and calls the configured provider through its contract."
+      ],
+      [
+        "3",
+        "Payment provider",
+        "aFinaStripe opens hosted Checkout. In the demo, a local mock plays Stripe."
+      ],
+      [
+        "4",
+        "Verified notification",
+        "aFinaStripe verifies the signed webhook. Finance records the capture and publishes PaymentCaptured."
+      ],
+      [
+        "5",
+        "Event consumers",
+        "Separate deliveries update the sCommerce ledger and trigger other subscribed work, such as gift card issuance where applicable."
+      ],
+      [
+        "6",
+        "ERP connector",
+        "aDolibarr waits for a fully paid order, checks totals and finds or creates its Dolibarr sales order by external reference."
+      ],
+      [
+        "7",
+        "Operators",
+        "The manager or an authorized MCP client can inspect deliveries. A service outage pauses the Dolibarr consumer. Workers retry or an operator reviews failures."
+      ]
+    ],
+    "workflowLink": "Read the complete demo scenario",
+    "devTitle": "Documentation for your next step",
+    "devIntro": "Start with the guide for your role. Interface and test links show the reviewed implementation.",
+    "devGroups": [
+      [
+        "Use",
+        "Install the kernel, configure a connection and run the scheduler and delivery worker.",
+        "Installation and setup",
+        "Connections and secrets"
+      ],
+      [
+        "Build",
+        "Read the shop and subscription integration guides, then use the event consumer contract for application behavior.",
+        "Shop integration",
+        "Subscription and SaaS integration",
+        "Event consumer interface",
+        "Consumer tests"
+      ],
+      [
+        "Extend",
+        "Implement the contract for the integration role. Payment providers, ERP consumers and document issuers have different responsibilities.",
+        "Payment provider guide",
+        "ERP integration guide",
+        "Document issuer guide",
+        "Stripe implementation",
+        "Stripe provider tests",
+        "Dolibarr implementation",
+        "Dolibarr export tests"
+      ]
+    ]
+  }
 }

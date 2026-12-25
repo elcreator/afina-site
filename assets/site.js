@@ -88,28 +88,6 @@ for (const a of all('.board a,table a')) a.onclick = () => {
   if (location.hash === a.hash) reveal(a.hash)
 }
 reveal(location.hash)
-const nodes = all('[data-node]')
-const notes = all('.notes p')
-function selectNode(active) {
-  nodes.forEach((node,i)=>{
-    node.setAttribute('aria-current',i===active)
-    notes[i].hidden = i!==active
-  })
-}
-function selectHashNode() {
-  const index = nodes.findIndex(node => node.hash === location.hash)
-  if (index >= 0) selectNode(index)
-}
-selectNode(3)
-selectHashNode()
-window.addEventListener('hashchange',selectHashNode)
-nodes.forEach((node,i)=>node.onclick = event => {
-  if(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
-  event.preventDefault()
-  selectNode(i)
-  history.replaceState(null,'',node.hash)
-  if (notes[i].getBoundingClientRect().bottom > innerHeight) notes[i].scrollIntoView({block:'nearest'})
-})
 const feedback = one('#feedback')
 let timer
 for (const button of all('[data-copy]')) {
