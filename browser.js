@@ -21,6 +21,17 @@ try {
    if(new URL(req.url()).origin!==new URL(base).origin) errors.push('Unexpected external request '+req.url())
   })
   await p.goto(base+(lang==='en'?'/':'/uk/'))
+  await p.setViewportSize({width:1440,height:960})
+  const matrixParagraphs=await p.locator('#matrix > .wrap > p').evaluateAll(elements=>elements.map(el=>({
+   maxWidth:getComputedStyle(el).maxWidth,
+   width:el.getBoundingClientRect().width,
+   parentWidth:el.parentElement.getBoundingClientRect().width
+  })))
+  assert.equal(matrixParagraphs.length,2)
+  for(const row of matrixParagraphs) {
+   assert.equal(row.maxWidth,'none')
+   assert.ok(Math.abs(row.width-row.parentWidth)<1)
+  }
   const invalidLinks=await p.locator('a[href]').evaluateAll(anchors=>anchors.filter(a=>{
    const external=a.origin!==location.origin
    return external?(a.target!=='_blank'||!a.relList.contains('noopener')||!a.relList.contains('noreferrer')):a.target==='_blank'

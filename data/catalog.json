@@ -9,19 +9,21 @@
       "mcp"
     ],
     "partial": [
-      "checkout",
-      "refunds",
-      "recurring",
-      "settlement",
       "sync",
       "reconcile",
       "refundEvents"
     ],
-    "no": [
+    "architecture": [
       "invoices",
       "credit",
       "peppol",
       "access"
+    ],
+    "requires": [
+      "checkout",
+      "refunds",
+      "recurring",
+      "settlement"
     ]
   },
   "aFinaStripe": {
@@ -40,7 +42,7 @@
       "settlement",
       "reconcile"
     ],
-    "no": [
+    "architecture": [
       "sync",
       "invoices",
       "credit",
@@ -63,7 +65,7 @@
       "reconcile",
       "refundEvents"
     ],
-    "no": [
+    "architecture": [
       "refunds",
       "invoices",
       "credit",
@@ -92,13 +94,15 @@
       "refundEvents"
     ],
     "no": [
+      "webhooks",
+      "mcp"
+    ],
+    "architecture": [
       "refunds",
       "checkout",
       "recurring",
-      "webhooks",
       "peppol",
       "settlement",
-      "mcp",
       "access"
     ]
   },
@@ -120,7 +124,7 @@
       "refundEvents",
       "credit"
     ],
-    "no": [
+    "architecture": [
       "refunds",
       "checkout",
       "recurring",
@@ -144,16 +148,16 @@
       "mcp",
       "peppol"
     ],
-    "no": [
+    "partial": [
+      "refundEvents",
+      "reconcile"
+    ],
+    "architecture": [
       "refunds",
       "checkout",
       "recurring",
       "settlement",
       "access"
-    ],
-    "partial": [
-      "refundEvents",
-      "reconcile"
     ]
   },
   "aFinaSubscriptions": {
@@ -163,13 +167,9 @@
       "mcp"
     ],
     "partial": [
-      "recurring",
-      "refunds",
-      "access",
-      "checkout",
       "refundEvents"
     ],
-    "no": [
+    "architecture": [
       "webhooks",
       "sync",
       "invoices",
@@ -178,6 +178,12 @@
       "documents",
       "settlement",
       "reconcile"
+    ],
+    "requires": [
+      "checkout",
+      "recurring",
+      "refunds",
+      "access"
     ]
   },
   "aPaywall": {
@@ -186,7 +192,11 @@
     "yes": [
       "access"
     ],
-    "no": [
+    "partial": [
+      "refundEvents",
+      "mcp"
+    ],
+    "architecture": [
       "refunds",
       "checkout",
       "recurring",
@@ -198,10 +208,6 @@
       "documents",
       "settlement",
       "reconcile"
-    ],
-    "partial": [
-      "refundEvents",
-      "mcp"
     ]
   },
   "aVoucher": {
@@ -211,7 +217,10 @@
     "yes": [
       "mcp"
     ],
-    "no": [
+    "partial": [
+      "refundEvents"
+    ],
+    "architecture": [
       "refunds",
       "recurring",
       "webhooks",
@@ -224,8 +233,7 @@
       "reconcile",
       "access"
     ],
-    "partial": [
-      "refundEvents",
+    "requires": [
       "checkout"
     ]
   },
@@ -241,10 +249,12 @@
     ],
     "no": [
       "refunds",
+      "refundEvents"
+    ],
+    "architecture": [
       "checkout",
       "sync",
       "recurring",
-      "refundEvents",
       "invoices",
       "credit",
       "peppol",
@@ -262,6 +272,12 @@
       "webhooks"
     ],
     "no": [
+      "reconcile"
+    ],
+    "partial": [
+      "refundEvents"
+    ],
+    "architecture": [
       "checkout",
       "recurring",
       "refunds",
@@ -271,12 +287,8 @@
       "peppol",
       "documents",
       "settlement",
-      "reconcile",
       "mcp",
       "access"
-    ],
-    "partial": [
-      "refundEvents"
     ]
   },
   "evo-shop-demo": {

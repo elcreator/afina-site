@@ -15,7 +15,7 @@ test('catalog coverage, matrix and evidence',()=>{
  for(const n of names){
   const c=catalog[n]
   assert.ok(c.group in en.groups)
-  const caps=[...c.yes||[],...c.partial||[],...c.no||[]]
+  const caps=[...c.yes||[],...c.partial||[],...c.requires||[],...c.architecture||[],...c.no||[]]
   assert.equal(new Set(caps).size,caps.length)
   for(const key of caps) assert.ok(key in en.caps)
   if(sources[n].composer) assert.ok(json('data/evidence.json')[n])

@@ -14,7 +14,7 @@ const providers = (cap, level = 'yes') => packages.filter(name => catalog[name][
 test('only published Composer packages have capability rows and evidence', () => {
   assert.deepEqual(Object.keys(evidence).sort(), [...packages].sort())
   for (const [name, row] of Object.entries(catalog)) {
-    const flags = ['yes','partial','no'].flatMap(level => row[level] ?? [])
+    const flags = ['yes','partial','requires','architecture','no'].flatMap(level => row[level] ?? [])
     assert.equal(new Set(flags).size, flags.length, name)
     assert.ok(flags.every(flag => columns.includes(flag)), name)
     assert.equal(Boolean(flags.length), packages.includes(name), name)
@@ -30,12 +30,14 @@ test('only published Composer packages have capability rows and evidence', () =>
 
 test('checkout and provider refunds stay separate from reactions to payments', () => {
   for (const column of ['checkout','recurring','refunds']) assert.deepEqual(providers(column), ['aFinaStripe'])
-  assert.deepEqual(providers('refunds','partial'), ['aFina','aFinaSubscriptions'])
-  assert.ok(catalog.aFinaSubscriptions.partial.includes('checkout'))
+  assert.deepEqual(providers('refunds','requires'), ['aFina','aFinaSubscriptions'])
+  assert.ok(catalog.aFinaSubscriptions.requires.includes('checkout'))
   assert.ok(catalog.aFinaBuymeacoffee.partial.includes('refundEvents'))
   assert.ok(catalog.aFinaKoFi.no.includes('refundEvents'))
   assert.deepEqual(providers('settlement'), [])
-  assert.deepEqual(providers('settlement','partial'), ['aFina','aFinaStripe'])
+  assert.deepEqual(providers('settlement','partial'), ['aFinaStripe'])
+  assert.ok(catalog.aFina.requires.includes('settlement'))
+  assert.ok(catalog.aVoucher.requires.includes('checkout'))
 })
 
 test('issuer, read-back and opt-in workflows have distinct boundaries', () => {
@@ -43,7 +45,7 @@ test('issuer, read-back and opt-in workflows have distinct boundaries', () => {
   assert.deepEqual(providers('invoices'), issuers)
   for (const name of issuers) assert.equal(catalog[name].early, true)
   for (const name of ['aDolibarr','aFina']) {
-    for (const cap of ['invoices','credit']) assert.ok(catalog[name].no.includes(cap))
+    for (const cap of ['invoices','credit']) assert.ok(catalog[name].architecture.includes(cap))
   }
   assert.deepEqual(providers('peppol'), ['aFinaEfaktura'])
   assert.ok(catalog.aZoho.partial.includes('credit'))
@@ -51,7 +53,7 @@ test('issuer, read-back and opt-in workflows have distinct boundaries', () => {
   assert.ok(catalog.aFinaEfaktura.partial.includes('reconcile'))
   assert.ok(catalog.aZoho.no.includes('webhooks'))
   assert.ok(catalog.aZoho.no.includes('mcp'))
-  assert.ok(catalog.aDolibarr.no.includes('documents'))
+  assert.ok(catalog.aDolibarr.architecture.includes('documents'))
 })
 
 test('each locale renders the same ordered capabilities and source links', () => {
@@ -62,8 +64,8 @@ test('each locale renders the same ordered capabilities and source links', () =>
     const page = readFileSync('dist/'+(lang==='en'?'':'uk/')+'index.html','utf8')
     const legend = page.match(/<div class="legend">([\s\S]*?)<\/div>/)?.[1]
     assert.ok(legend)
-    assert.ok(!legend.includes(t.states[3]))
-    for (const label of t.states.slice(0,3)) assert.ok(legend.includes(label))
+    assert.ok(!legend.includes(t.states[5]))
+    for (const label of t.states.slice(0,5)) assert.ok(legend.includes(label))
     assert.ok(page.includes(t.privacy))
     for (const name of packages) {
       const {sha,composer} = sources[name]

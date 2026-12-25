@@ -223,7 +223,7 @@
     ]
   ],
   "matrix": "Capability comparison",
-  "matrixHint": "Each row describes the reviewed connector, not everything its service offers. Limited means a dependency, an opt-in feature or a narrower workflow. A question mark means support was not verified. Implementation does not establish production readiness.",
+  "matrixHint": "Each row describes the reviewed package. A capability may depend on another component, fall outside the package's role, be partially implemented or be unimplemented. Implementation does not establish production readiness.",
   "caps": {
     "checkout": "Checkout",
     "refunds": "Issue refunds",
@@ -242,12 +242,14 @@
   },
   "states": [
     "Implemented",
-    "Limited",
-    "Unsupported",
+    "Partially implemented",
+    "Requires another component",
+    "Not needed",
+    "Not implemented",
     "Unverified"
   ],
   "package": "Package",
-  "matrixNote": "Only a payment provider sends money back. Other packages can handle a refund by recording a notification, correcting a document, revoking access or restoring a balance. The document register stores evidence from the issuer. Export covers selected records. MCP indicates package-specific tools.",
+  "matrixNote": "Refund handling can include recording a notification, correcting a document, revoking access or restoring a balance. The document register stores issuer evidence. MCP indicates package-specific tools.",
   "demoTitle": "Try both demos locally",
   "demoIntro": "Use Docker with Compose v2 and network access to GitHub, Packagist and Docker Hub. On Windows run the scripts in Git Bash. The first run builds, seeds and verifies the site and prints local sign-ins. Both demos use simulated payments.",
   "shop": [

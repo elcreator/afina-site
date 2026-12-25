@@ -29,10 +29,10 @@ const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferr
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const list=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('')
 const launch=n=>`git clone ${gh(n)}.git\ncd ${n}\nbin/demo.sh up`
-const symbols=['✓','◐','−','?']
+const symbols=['✓','◐','↗','−','×','?']
 const doc=(name,path)=>gh(name)+'/blob/main/'+path
 const packages=Object.keys(catalog).filter(n=>sources[n].composer)
-const state=(p,k)=>p.yes?.includes(k)?0:p.partial?.includes(k)?1:p.no?.includes(k)?2:3
+const state=(p,k)=>p.yes?.includes(k)?0:p.partial?.includes(k)?1:p.requires?.includes(k)?2:p.architecture?.includes(k)?3:p.no?.includes(k)?4:5
 const wordmark=`<a class="brand" href="#top"><img width="34" height="34" alt="" src="${asset('mark.svg')}">aFina</a>`
 
 function page(lang){
@@ -142,7 +142,7 @@ ${board(t)}</div></div>
  return `<article><h3>${title}</h3><p>${body}</p><div class="dev-links">${labels.map((label,j)=>link(doc(...paths[i][j]),label)).join('')}</div></article>`
 }).join('')}</div><div class="links">${link(doc('aFina','docs/development.md'),t.guides[3])}${link(doc('aFina','docs/mcp.md'),t.guides[4])}</div></div></section>
 <section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
-<div class="legend">${symbols.slice(0,3).map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
+<div class="legend">${symbols.slice(0,5).map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
 <div class="scroll"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
 <tbody>${packages.map(n=>`<tr><th scope="row"><a href="#${n}">${n}</a></th>${Object.keys(t.caps).map(k=>{
  const i=state(catalog[n],k)
