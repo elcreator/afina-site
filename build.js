@@ -131,7 +131,7 @@ ${board(t)}</div></div>
 <div class="notes" aria-live="polite">${t.nodes.map(([h,p],i)=>`<p id="node-${i}"><strong>${h}</strong> ${p}</p>`).join('')}</div></div></section>
 <section id="demos" class="tone"><div class="wrap"><h2>${t.demoTitle}</h2><p>${t.demoIntro}</p><div class="pair">${showcase('shop')}${showcase('saas')}</div></div></section>
 <section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
-<div class="legend">${symbols.map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
+<div class="legend">${symbols.slice(0,3).map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
 <div class="scroll"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
 <tbody>${packages.map(n=>`<tr><th scope="row"><a href="#${n}">${n}</a></th>${Object.keys(t.caps).map(k=>{
  const i=state(catalog[n],k)

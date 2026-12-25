@@ -60,6 +60,10 @@ test('each locale renders the same ordered capabilities and source links', () =>
     const t = read('locales/'+lang+'.json')
     assert.deepEqual(Object.keys(t.caps), columns)
     const page = readFileSync('dist/'+(lang==='en'?'':'uk/')+'index.html','utf8')
+    const legend = page.match(/<div class="legend">([\s\S]*?)<\/div>/)?.[1]
+    assert.ok(legend)
+    assert.ok(!legend.includes(t.states[3]))
+    for (const label of t.states.slice(0,3)) assert.ok(legend.includes(label))
     assert.ok(page.includes(t.privacy))
     for (const name of packages) {
       const {sha,composer} = sources[name]
