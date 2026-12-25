@@ -20,7 +20,7 @@ The independent review used [pinned revisions](data/sources.json) from Git objec
 
 ## How to read the evidence
 
-Resolve paths below relative to `https://github.com/elcreator/{repository}/blob/{sha}/` using the source manifest. Each package card links to its pinned README, implementation and test from [the evidence index](data/evidence.json). Tests in the table identify evidence for the claim. Execution results are reported separately.
+Resolve paths below relative to `https://github.com/elcreator/{repository}/blob/{sha}/` using the source manifest. Package cards link to pinned READMEs. The [evidence index](data/evidence.json) identifies implementation and test files. Tests in the table identify evidence for the claim. Execution results are reported separately.
 
 All eleven [Composer manifests](https://github.com/elcreator/aFina/blob/11e0b812789ebb3d6d7fa893c154d7dec1069584/composer.json) declare PHP ^8.3, Evolution CMS ^3.5.9 and GPL-3.0-or-later. The optional [sCommerce](https://packagist.org/packages/seiger/scommerce) workflow requires PHP ^8.4 and sCommerce ^1.4.2. The core needs JSON, mbstring, OpenSSL and PDO. Zoho adds BCMath, aPaywall needs DOM and libxml, and Stripe brings its SDK. Composer must resolve the complete application. Commands start at the site root, enter core, require the manifest package and migrate. The [scheduler](https://github.com/elcreator/aFina/blob/11e0b812789ebb3d6d7fa893c154d7dec1069584/docs/operations.md#scheduled-tasks) runs every minute. Schedule the delivery worker separately. Confirm connection setup and access to the encryption key before enabling live services.
 

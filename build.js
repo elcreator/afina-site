@@ -3,7 +3,6 @@ import {icon,board,badge} from './art.js'
 
 const json=(file,reviver)=>JSON.parse(readFileSync(file,'utf8'),reviver)
 const catalog=json('data/catalog.json')
-const evidence=json('data/evidence.json')
 const sources=json('data/sources.json')
 const meta=json('data/metadata.json')
 const site=new URL(process.env.SITE_URL || 'http://localhost:8640')
@@ -64,12 +63,10 @@ function page(lang){
     <dl>${!p.early?`<dt>${t.review}</dt><dd>${status}</dd>`:''}
     ${m.release?`<dt>${t.release}</dt><dd>${esc(m.release)}</dd>`:''}
     ${m.tag && m.tag!==m.release?`<dt>${t.tag}</dt><dd>${esc(m.tag)}</dd>`:''}
-    ${src.sha?`<dt>${t.implementation}</dt><dd><code>${src.sha.slice(0,8)}</code></dd>`:''}
-    <dt>${t.license}</dt><dd>${src.license||t.unknown}</dd></dl>
+    </dl>
     ${install?`<strong>${t.install}</strong>${code(install)}`:''}
     <div class="links">${link(gh(n),'GitHub')}${src.sha?link(doc(n,'README.md'),t.docs):''}${link(gh(n)+'/issues',t.issues)}
     ${src.composer?link('https://packagist.org/packages/'+src.composer,'Packagist'):''}
-    ${src.composer?link(doc(n,'src/'+evidence[n][0]+'.php'),t.implementation)+link(doc(n,'tests/Unit/'+evidence[n][1]+'Test.php'),t.tests):''}
     ${p.video?video(p):''}${p.demo?`<a href="#${p.demo}">${t.demo}</a>`:''}</div>
    </details>
   </article>`

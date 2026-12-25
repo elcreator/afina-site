@@ -60,14 +60,18 @@ test('each locale renders the same ordered capabilities and source links', () =>
     const t = read('locales/'+lang+'.json')
     assert.deepEqual(Object.keys(t.caps), columns)
     const page = readFileSync('dist/'+(lang==='en'?'':'uk/')+'index.html','utf8')
-    for (const text of [t.privacy, t.implementation, t.tests]) assert.ok(text && page.includes(text))
+    assert.ok(page.includes(t.privacy))
     for (const name of packages) {
       const {sha,composer} = sources[name]
       const base = 'https://github.com/elcreator/'+name+'/blob/'+sha
-      const [source,unit] = evidence[name]
-      assert.ok(page.includes(base+'/src/'+source+'.php'))
-      assert.ok(page.includes(base+'/tests/Unit/'+unit+'Test.php'))
+      assert.ok(page.includes(base+'/README.md'))
       assert.ok(page.includes('cd core\ncomposer require '+composer+'\nphp artisan migrate'))
+      const card = page.match(new RegExp('<article class="card" id="'+name+'"[\\s\\S]*?</article>'))?.[0]
+      assert.ok(card)
+      assert.ok(!card.includes('<dt>'+t.license+'</dt>'))
+      assert.ok(!card.includes('<code>'+sha.slice(0,8)+'</code>'))
+      assert.ok(!card.includes('>'+t.implementation+' '))
+      assert.ok(!card.includes('>'+t.tests+' '))
     }
     assert.match(page,/name="referrer" content="no-referrer"/)
     assert.ok(t.reviewText.includes('1C/BAS'))
