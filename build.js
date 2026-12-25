@@ -145,6 +145,7 @@ ${board(t)}</div></div>
 <section><div class="wrap pair"><div><h2>${t.partners}</h2><p>${t.partnerCopy}</p>${link(topic,t.repositories)}</div>
 <div><h2>${t.contribute}</h2><p>${t.contributeCopy}</p><p>${t.security}</p><div class="links">${link(doc('aFina','CONTRIBUTING.md'),t.guide)}${link(doc('aFina','SECURITY.md'),t.policy)}${link(gh('aFina')+'/issues',t.issues)}</div></div></div></section>
 </main><footer><div class="wrap bar">${wordmark}<a href="#top">${t.top}</a>${link(topic,t.github)}</div><p class="wrap">${t.privacy}</p></footer>
+<a class="back-to-top" href="#top" aria-label="${t.top}" title="${t.top}">${icon('arrow',20)}</a>
 <div role="status" id="feedback" data-ok="${t.copied}" data-error="${t.failure}"></div></body></html>`
 }
 rmSync('dist',{recursive:true,force:true})

@@ -152,6 +152,9 @@ tbody a:focus-visible{outline-offset:0}
 .s0{color:var(--green)}.s1{color:var(--amber)}.s3{color:var(--muted)}
 .scroll+p{margin-top:18px}
 footer{border-top:1px solid var(--line)}
+.back-to-top{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:4;display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 3px 12px #132e7126}
+.back-to-top:hover{color:var(--blue);border-color:var(--blue)}
+.back-to-top svg{transform:rotate(-90deg)}
 footer p.wrap{padding-bottom:24px;font-size:14px}
 .audit{border-top:1px solid var(--line);padding-top:18px}
 .section-intro{max-width:760px;margin-bottom:36px}

@@ -88,6 +88,12 @@ for (const a of all('.board a,table a')) a.onclick = () => {
   if (location.hash === a.hash) reveal(a.hash)
 }
 reveal(location.hash)
+const backToTop = one('.back-to-top')
+function updateBackToTop() {
+  backToTop.hidden = window.scrollY < 300
+}
+window.addEventListener('scroll',updateBackToTop,{passive:true})
+updateBackToTop()
 const feedback = one('#feedback')
 let timer
 for (const button of all('[data-copy]')) {

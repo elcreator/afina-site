@@ -59,6 +59,7 @@ test('build, localized data, SEO and internal targets',()=>{
   assert.equal(schema.inLanguage,lang)
   const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1])
   assert.equal(ids.length,new Set(ids).size)
+  assert.ok(html.includes('class="back-to-top" href="#top" aria-label="'+data.top+'"'))
   const sections=['audiences','use-cases','architecture','integrations','demos','developers','matrix']
   assert.deepEqual(sections.map(id=>html.indexOf('id="'+id+'"')).slice().sort((a,b)=>a-b),sections.map(id=>html.indexOf('id="'+id+'"')))
   for(const id of ['use','build','extend']) assert.ok(ids.includes(id))
