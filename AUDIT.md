@@ -42,6 +42,16 @@ All eleven [Composer manifests](https://github.com/elcreator/aFina/blob/11e0b812
 
 The matrix evaluates direct package behavior. A partial cell covers a delegated step, a restricted operation, an opt-in feature or a read-only subset. Unsupported includes work explicitly assigned to another service. Unverified cells are deliberately left open. A credit note or reaction to a refund does not establish an ability to initiate refunds. Country-specific claims come from the Czech and Slovak connector READMEs. No Ukrainian connector, 1C/BAS migration tooling, general cross-CMS support or roadmap item is presented as available.
 
+## Completion of the capability matrix
+
+The remaining cells were checked against the pinned source trees, service providers, contracts, configuration and tests. Every package and capability now has an explicit classification. Unsupported means the reviewed package does not provide that particular function itself. Other installed packages or the external service can offer it. It is not a statement about every possible extension.
+
+The [efaktura.sk poller](https://github.com/elcreator/aFinaEfaktura/blob/a7d4b39890d5ccb77245241360ab6971e5a2426d/src/Inbound/Poller.php) and [polling tests](https://github.com/elcreator/aFinaEfaktura/blob/a7d4b39890d5ccb77245241360ab6971e5a2426d/tests/Unit/InboundPollTest.php) justify limited reconciliation of document and delivery status. They do not establish bank or provider balance reconciliation.
+
+The [Zoho configuration reference](https://github.com/elcreator/aZoho/blob/ba5dd86fa0ff1559e26469c785e2bd0f01576b3f/docs/configuration.md) identifies webhooks as not built. Its configuration mentions MCP, but the reviewed package has no MCP tool provider or registration. aFina's own tools can still expose kernel data. Those cells describe the Zoho package's own tools.
+
+The remaining negative cells cover functions outside the package implementations, such as Peppol in the payment connector or payment checkout in an access-control package. The [Stripe registration](https://github.com/elcreator/aFinaStripe/blob/eadb026d91a86bbb369e0a7f1b0ae85cce4b5ae2/src/aFinaStripeServiceProvider.php), [Dolibarr registration](https://github.com/elcreator/aDolibarr/blob/0f459d51733000d4ad9b32dd695cd4ad16b564bc/src/aDolibarrServiceProvider.php), [Ko-fi limits](https://github.com/elcreator/aFinaKoFi/blob/a13cecd8ac65c3a1b36e42c6124cf97ed2ec5bc8/docs/known-limits.md) and [Buy Me a Coffee events](https://github.com/elcreator/aFinaBuymeacoffee/blob/7c7b182e266059934a6c0d572aa5b45513f141b3/docs/events.md) illustrate these boundaries. Absence of an implementation is assessed at these specific revisions, not a guarantee about future releases.
+
 ## Reliability, development and permission boundaries
 
 - `aFina/docs/events.md` and `delivery.md` describe transactional fan-out, leases, bounded retries, permanent failures and outage pauses. See `tests/Unit/OutboxPublisherTest.php` and `DeliveryWorkerTest.php`. Delivery can repeat. The idempotency contract must also hold in the subscriber.

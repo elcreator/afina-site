@@ -19,6 +19,7 @@ test('only published Composer packages have capability rows and evidence', () =>
     assert.ok(flags.every(flag => columns.includes(flag)), name)
     assert.equal(Boolean(flags.length), packages.includes(name), name)
     if (!packages.includes(name)) continue
+    assert.deepEqual([...flags].sort(), [...columns].sort(), name + ' must classify every capability')
     assert.match(sources[name].sha, /^[a-f0-9]{40}$/)
     assert.equal(sources[name].license,'GPL-3.0-or-later')
     assert.equal(sources[name].composer, 'elcreator/' + name.toLowerCase())
@@ -47,6 +48,10 @@ test('issuer, read-back and opt-in workflows have distinct boundaries', () => {
   assert.deepEqual(providers('peppol'), ['aFinaEfaktura'])
   assert.ok(catalog.aZoho.partial.includes('credit'))
   assert.ok(catalog.aPaywall.partial.includes('mcp'))
+  assert.ok(catalog.aFinaEfaktura.partial.includes('reconcile'))
+  assert.ok(catalog.aZoho.no.includes('webhooks'))
+  assert.ok(catalog.aZoho.no.includes('mcp'))
+  assert.ok(catalog.aDolibarr.no.includes('documents'))
 })
 
 test('each locale renders the same ordered capabilities and source links', () => {
