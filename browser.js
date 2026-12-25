@@ -21,6 +21,11 @@ try {
    if(new URL(req.url()).origin!==new URL(base).origin) errors.push('Unexpected external request '+req.url())
   })
   await p.goto(base+(lang==='en'?'/':'/uk/'))
+  const invalidLinks=await p.locator('a[href]').evaluateAll(anchors=>anchors.filter(a=>{
+   const external=a.origin!==location.origin
+   return external?(a.target!=='_blank'||!a.relList.contains('noopener')||!a.relList.contains('noreferrer')):a.target==='_blank'
+  }).map(a=>a.href))
+  assert.deepEqual(invalidLinks,[])
   await p.waitForSelector('.back-to-top',{state:'hidden'})
   await p.evaluate(()=>window.scrollTo(0,299))
   await p.waitForFunction(()=>window.scrollY===299)

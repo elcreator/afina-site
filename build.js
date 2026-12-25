@@ -25,7 +25,7 @@ if(process.env.NODE_ENV==='production' && locales.length!==Object.keys(langs).le
 const route=k=>basePath+(k==='en'?'/':'/'+k+'/')
 const gh=n=>'https://github.com/elcreator/'+n
 const topic='https://github.com/topics/evolution-cms-afina'
-const link=(url,label)=>`<a href="${url}">${label} ${icon('out',15)}</a>`
+const link=(url,label)=>`<a href="${url}" target="_blank" rel="noopener noreferrer">${label} ${icon('out',15)}</a>`
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const list=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('')
 const launch=n=>`git clone ${gh(n)}.git\ncd ${n}\nbin/demo.sh up`
@@ -49,7 +49,7 @@ function page(lang){
   const install=src.composer?'cd core\ncomposer require '+src.composer+'\nphp artisan migrate':p.demo?launch(n):''
   return `<article class="card" id="${n}" data-category="${p.group}" data-search="${esc([n,p.service,p.country,raw.groups[p.group],...raw.packages[n],caps,src.composer].join(' '))}">
    <div class="cardtop">${badge(p.icon,asset)}<div><h3>${n}</h3><span>${p.service||t.groups[p.group]}${p.country?' · '+p.country:''}</span></div>
-   <a class="repo" href="${gh(n)}" aria-label="${n} · GitHub">${icon('out')}</a></div>
+   <a class="repo" href="${gh(n)}" target="_blank" rel="noopener noreferrer" aria-label="${n} · GitHub">${icon('out')}</a></div>
    <p>${summary}</p>
    ${p.early?`<small class="warn">${status}</small>`:''}
    <details><summary>${t.details}<span class="sr"> · ${n}</span> ${icon('plus',17)}</summary>
@@ -99,7 +99,7 @@ ${locales.map(k=>`<link rel="alternate" hreflang="${k}" href="${origin+route(k)}
 ${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'aria-current="page"':''}>${langs[k]}</a>`).join('')}</div></details>
 <details hidden id="theme"><summary aria-label="${t.theme}">${icon('light')}${icon('dark')}</summary>
 <div class="popup">${['system','light','dark'].map((k,i)=>`<button data-theme-choice="${k}">${icon(k,17)} ${t.themes[i]}</button>`).join('')}</div></details>
-<a class="git" href="${gh('aFina')}" aria-label="${t.github}">${icon('github',19)}<span>GitHub</span>${icon('out',15)}</a>
+<a class="git" href="${gh('aFina')}" target="_blank" rel="noopener noreferrer" aria-label="${t.github}">${icon('github',19)}<span>GitHub</span>${icon('out',15)}</a>
 <button id="menu" hidden aria-controls="nav" aria-expanded="false" aria-label="${t.menu}">${icon('menu',24)}</button>
 </div></div></header>
 <main id="main">
@@ -112,7 +112,7 @@ ${board(t)}</div></div>
 <div class="section-intro"><h2>${t.architectureContent.audienceTitle}</h2><p>${t.architectureContent.audienceIntro}</p></div>
 <div class="audience-grid">${t.architectureContent.audiences.map(([title,role,body,first,second],i)=>`<article id="${['use','build','extend'][i]}"><p class="role">${role}</p><h3>${title}</h3><p>${body}</p><div class="links"><a href="#${['integrations','use-cases','developers'][i]}">${first} ${icon('arrow',17)}</a>${link([doc('aFina','README.md'),doc('aFina','docs/integration/scommerce-shop.md'),doc('aFina','docs/integration/payment-provider.md')][i],second)}</div></article>`).join('')}</div>
 </div></section>
-<section id="use-cases"><div class="wrap"><h2>${t.architectureContent.useCasesTitle}</h2><div class="use-grid">${t.architectureContent.useCases.map(([title,body,label],i)=>`<article><h3>${title}</h3><p>${body}</p><a href="${i===2?doc('aFina','docs/integration/scommerce-shop.md'):'#'+['shop','saas'][i]}">${label} ${icon('arrow',17)}</a></article>`).join('')}</div></div></section>
+<section id="use-cases"><div class="wrap"><h2>${t.architectureContent.useCasesTitle}</h2><div class="use-grid">${t.architectureContent.useCases.map(([title,body,label],i)=>`<article><h3>${title}</h3><p>${body}</p>${i===2?link(doc('aFina','docs/integration/scommerce-shop.md'),label):`<a href="#${['shop','saas'][i]}">${label} ${icon('arrow',17)}</a>`}</article>`).join('')}</div></div></section>
 <section id="architecture" class="tone"><div class="wrap">
 <div class="section-intro"><h2>${t.architectureContent.title}</h2><p>${t.architectureContent.intro}</p></div>
 <div class="architecture-flow">${t.architectureContent.layers.map(([title,body],i)=>`<article class="architecture-layer layer-${i}"><span class="layer-number" aria-hidden="true">${String(i+1).padStart(2,'0')}</span><div><h3>${title}</h3><p>${body}</p></div></article>`).join('')}</div>

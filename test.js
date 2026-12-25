@@ -66,6 +66,14 @@ test('build, localized data, SEO and internal targets',()=>{
   assert.ok(!html.includes('data-node='))
   for(const path of ['docs/integration/payment-provider.md','docs/integration/accounting-erp.md','docs/integration/document-issuer.md','src/Delivery/EventSubscriberInterface.php','tests/Unit/ProviderSkeletonTest.php','tests/Unit/OrderExportTest.php']) assert.ok(html.includes(path))
   for(const name of names) assert.ok(ids.includes(name))
+  for(const [tag] of html.matchAll(/<a\b[^>]*>/g)){
+   const href=tag.match(/\bhref="([^"]+)"/)?.[1]
+   assert.ok(href,tag)
+   if(/^https?:\/\//.test(href)){
+    assert.match(tag,/\btarget="_blank"/)
+    assert.match(tag,/\brel="noopener noreferrer"/)
+   }else assert.doesNotMatch(tag,/\btarget="_blank"/)
+  }
   for(const [,url] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
    if(url.startsWith('#')) assert.ok(ids.includes(url.slice(1)),url)
    else if(url.startsWith('/')) {
