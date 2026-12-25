@@ -135,10 +135,10 @@ ${board(t)}</div></div>
 <section id="demos" class="tone"><div class="wrap"><h2>${t.demoTitle}</h2><p>${t.demoIntro}</p><div class="pair">${showcase('shop')}${showcase('saas')}</div></div></section>
 <section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
 <div class="legend">${symbols.map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
-<div class="scroll" tabindex="0" role="region" aria-label="${t.matrix}"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
+<div class="scroll"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
 <tbody>${packages.map(n=>`<tr><th scope="row"><a href="#${n}">${n}</a></th>${Object.keys(t.caps).map(k=>{
  const i=state(catalog[n],k)
- return `<td class="s${i}" title="${t.states[i]}"><span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span></td>`
+ return `<td class="s${i}" title="${t.states[i]}" data-label="${t.caps[k]}"><span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span></td>`
 }).join('')}</tr>`).join('')}</tbody></table></div><p>${t.matrixNote}</p></div></section>
 <section class="tone" id="developers"><div class="wrap columns"><h2>${t.developerTitle}</h2><div class="folds">
 ${t.developer.map(([h,p],i)=>`<details ${i?'':'open'}><summary>${h}${icon('plus')}</summary><p>${p}</p>${developerCode[i]?code(developerCode[i]):''}${link(doc('aFina',docs[i]),t.guides[i])}</details>`).join('')}</div></div></section>

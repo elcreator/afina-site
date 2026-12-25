@@ -23,8 +23,14 @@ try {
   await p.goto(base+(lang==='en'?'/':'/uk/'))
   for (const width of [1440,1024,768,390,320]){
    await p.setViewportSize({width,height:960})
+   await p.evaluate(()=>document.querySelectorAll('.card details,.folds details').forEach(el=>el.open=true))
    await p.screenshot({path:'tmp/'+lang+width+'.png'})
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),lang+width)
+   const overflow=await p.evaluate(()=>[...document.querySelectorAll('*')].filter(el=>{
+    const style=getComputedStyle(el)
+    return el.getClientRects().length && ['auto','scroll'].includes(style.overflowX) && el.scrollWidth>el.clientWidth+1
+   }).map(el=>el.tagName+'.'+el.className))
+   assert.deepEqual(overflow,[],lang+' '+width+' horizontal scroll containers')
   }
   await p.click('#menu')
   assert.ok(await p.locator('nav a').first().evaluate(a=>a===document.activeElement))
@@ -32,10 +38,6 @@ try {
   assert.equal(await p.locator('#menu').getAttribute('aria-expanded'),'false')
   await p.keyboard.press('Enter')
   await p.click('nav a')
-  const matrix=p.locator('#matrix .scroll')
-  await matrix.focus()
-  await p.keyboard.press('ArrowRight')
-  await p.waitForFunction(()=>document.querySelector('#matrix .scroll').scrollLeft>0)
   await p.locator('#matrix a[href="#aDolibarr"]').click()
   await p.waitForSelector('#aDolibarr details[open]')
   await p.click('[data-group="payments"]')
@@ -66,6 +68,8 @@ try {
   await p.evaluate(()=>Promise.all([...document.images].map(img=>img.decode())))
   await p.locator('#demos').screenshot({path:'tmp/'+lang+'demos.png'})
   await p.locator('#architecture').screenshot({path:'tmp/'+lang+'arch.png'})
+  await p.setViewportSize({width:320,height:960})
+  await p.locator('#matrix').screenshot({path:'tmp/'+lang+'matrix.png'})
   assert.deepEqual(errors,[])
   console.log(lang,'responsive and interaction checks passed')
   await p.close()

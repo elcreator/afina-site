@@ -83,6 +83,10 @@ test('each locale renders the same ordered capabilities and source links', () =>
     }
     assert.doesNotMatch(page,/<(?:script|img|iframe)\b[^>]*\bsrc="(?:https?:)?\/\//i)
     assert.equal(page.match(/<td /g)?.length, packages.length * columns.length)
+    for (const label of Object.values(t.caps)) {
+      const escaped = label.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+      assert.equal(page.split('data-label="'+escaped+'"').length - 1, packages.length)
+    }
   }
 })
 
