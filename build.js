@@ -1,4 +1,5 @@
 import {readFileSync, writeFileSync, mkdirSync, cpSync, existsSync, rmSync} from 'node:fs'
+import {createHash} from 'node:crypto'
 import {icon,board,badge} from './art.js'
 
 const json=(file,reviver)=>JSON.parse(readFileSync(file,'utf8'),reviver)
@@ -10,7 +11,12 @@ if(!['http:','https:'].includes(site.protocol)||site.username||site.password||si
 const origin=site.origin
 const basePath=process.env.BASE_PATH||''
 if(basePath && (!/^\/[A-Za-z0-9._~-]+(?:\/[A-Za-z0-9._~-]+)*$/.test(basePath)||basePath==='/'||basePath.endsWith('/'))) throw Error('BASE_PATH must be an absolute path without a trailing slash')
-const asset=path=>basePath+'/'+path.replace(/^\//,'')
+const asset=path=>{
+ const name=path.replace(/^\//,'')
+ const file='assets/'+name
+ const version=existsSync(file)?'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,16):''
+ return basePath+'/'+name+version
+}
 if(process.env.NODE_ENV==='production' && !origin.startsWith('https://')) throw Error('Provide an HTTPS SITE_URL')
 const languages={en:['English','en_US'],uk:['Українська','uk_UA'],cs:['Čeština','cs_CZ'],sk:['Slovenčina','sk_SK'],pl:['Polski','pl_PL']}
 const langs=Object.fromEntries(Object.entries(languages).filter(([k])=>['en','uk'].includes(k)||existsSync('locales/'+k+'.json')).map(([k,[name]])=>[k,name]))
@@ -24,7 +30,7 @@ const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&g
 const list=(obj,fn)=>Object.entries(obj).map(([k,v])=>fn(k,v)).join('')
 const launch=n=>`git clone ${gh(n)}.git\ncd ${n}\nbin/demo.sh up`
 const symbols=['✓','◐','−','?']
-const doc=(name,path)=>gh(name)+'/blob/'+sources[name].sha+'/'+path
+const doc=(name,path)=>gh(name)+'/blob/main/'+path
 const packages=Object.keys(catalog).filter(n=>sources[n].composer)
 const state=(p,k)=>p.yes?.includes(k)?0:p.partial?.includes(k)?1:p.no?.includes(k)?2:3
 const wordmark=`<a class="brand" href="#top"><img width="34" height="34" alt="" src="${asset('mark.svg')}">aFina</a>`
@@ -42,7 +48,7 @@ function page(lang){
   const caps=Object.keys(raw.caps).filter(k=>state(p,k)<2).map(k=>raw.caps[k]).join(' · ')
   const install=src.composer?'cd core\ncomposer require '+src.composer+'\nphp artisan migrate':p.demo?launch(n):''
   return `<article class="card" id="${n}" data-category="${p.group}" data-search="${esc([n,p.service,p.country,raw.groups[p.group],...raw.packages[n],caps,src.composer].join(' '))}">
-   <div class="cardtop">${badge(p.icon)}<div><h3>${n}</h3><span>${p.service||t.groups[p.group]}${p.country?' · '+p.country:''}</span></div>
+   <div class="cardtop">${badge(p.icon,asset)}<div><h3>${n}</h3><span>${p.service||t.groups[p.group]}${p.country?' · '+p.country:''}</span></div>
    <a class="repo" href="${gh(n)}" aria-label="${n} · GitHub">${icon('out')}</a></div>
    <p>${summary}</p>
    ${p.early?`<small class="warn">${status}</small>`:''}

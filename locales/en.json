@@ -61,7 +61,7 @@
   "failure": "Select and copy the command manually.",
   "compare": "Compare capabilities",
   "review": "Review scope",
-  "reviewText": "aFina connects services. You still need accounting software or an ERP. It cannot replace 1C/BAS, and no direct connector to either was verified. Features reflect the linked source snapshots. Tags may differ. Test with your own accounts and tax rules.",
+  "reviewText": "aFina connects services. You still need accounting software or an ERP. It cannot replace 1C/BAS, and no direct connector to either was verified. Feature descriptions reflect reviewed snapshots. Links open the current main branch, which may have changed. Test with your own accounts and tax rules.",
   "packages": {
     "aFina": [
       "Coordinate payments, refunds and legal documents across services.",

@@ -67,7 +67,7 @@ test('each locale renders the same ordered capabilities and source links', () =>
     assert.ok(page.includes(t.privacy))
     for (const name of packages) {
       const {sha,composer} = sources[name]
-      const base = 'https://github.com/elcreator/'+name+'/blob/'+sha
+      const base = 'https://github.com/elcreator/'+name+'/blob/main'
       assert.ok(page.includes(base+'/README.md'))
       assert.ok(page.includes('cd core\ncomposer require '+composer+'\nphp artisan migrate'))
       const card = page.match(new RegExp('<article class="card" id="'+name+'"[\\s\\S]*?</article>'))?.[0]
@@ -78,6 +78,7 @@ test('each locale renders the same ordered capabilities and source links', () =>
       assert.ok(!card.includes('>'+t.tests+' '))
     }
     assert.match(page,/name="referrer" content="no-referrer"/)
+    assert.doesNotMatch(page,/https:\/\/github\.com\/[^"\s]+\/(?:blob|tree|commit)\/[a-f0-9]{7,40}(?:[\/#"\s]|$)/i)
     assert.ok(t.reviewText.includes('1C/BAS'))
     assert.ok(page.includes('Content-Security-Policy'))
     assert.ok(page.includes("connect-src 'none'"))

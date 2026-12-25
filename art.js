@@ -27,9 +27,9 @@ export function icon(name,size=20){
  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">${shape}</svg>`
 }
 const colors={cart:'#216cf1',cycle:'#009e80',gift:'#e84272',receipt:'#f38216',document:'#087da8',lock:'#9439ce',cup:'#b97500',coffee:'#c9394f'}
-export function badge(name){
+export function badge(name,asset=path=>'/'+path){
  const custom={
- stack:'<img src="/mark.svg" width="38" height="38" alt="">',
+ stack:`<img src="${asset('mark.svg')}" width="38" height="38" alt="">`,
  stripe:'<b class="stripe">s</b>',
  dolibarr:'<b class="doli">D</b>',
  zoho:'<b class="zoho"><i>Z</i><i>O</i><i>H</i><i>O</i></b>'

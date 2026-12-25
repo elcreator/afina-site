@@ -23,7 +23,7 @@ for(const url of urls){
  if(hostname==='github.com'&&owner==='elcreator'){
   assert.ok(Object.hasOwn(sources,name))
   if(kind==='blob'){
-   assert.equal(sha,sources[name].sha)
+   assert.equal(sha,'main')
    if(clones){
     const file=join(clones,name,...parts)
     assert.ok(existsSync(file),file)
