@@ -47,12 +47,17 @@ test('partial, unavailable or changed topic never replaces cache',async()=>{
 })
 test('build, localized data, SEO and internal targets',()=>{
  execFileSync(process.execPath,['build.js'])
+ const evoLogo=readFileSync('assets/evo.svg','utf8')
+ assert.match(evoLogo,/<path fill="#000000"/)
  for(const lang of ['en','uk']){
   if(lang==='uk'&&!existsSync('locales/uk.json')&&process.env.NODE_ENV!=='production') continue
   const data=json('locales/'+lang+'.json')
   assert.deepEqual(shape(data),shape(en))
   const html=readFileSync('dist/'+(lang==='en'?'':'uk/')+'index.html','utf8')
   assert.ok(!html.includes('undefined')&&!html.includes('api.github.com'))
+  assert.equal((html.match(/fill="var\(--logo-fg\)"/g)||[]).length,6)
+  assert.equal((html.match(/fill="var\(--logo-bg\)"/g)||[]).length,2)
+  assert.equal((html.match(/fill="#ffd040"/g)||[]).length,2)
   assert.match(html,/rel="canonical"/)
   assert.ok(html.includes('hreflang="'+lang+'"'))
   const schema=JSON.parse(html.match(/application\/ld\+json">(.+?)<\/script>/)[1])

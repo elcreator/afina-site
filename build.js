@@ -18,6 +18,7 @@ const asset=path=>{
  const version=existsSync(file)?'?v='+createHash('sha256').update(readFileSync(file)).digest('hex').slice(0,16):''
  return basePath+'/'+name+version
 }
+const evoLogo=size=>readFileSync('assets/evo.svg','utf8').replace(/^<\?xml[^>]+>\s*/,'').replace('width="512" height="512"','width="'+size+'" height="'+size+'"').replace('<path fill="#000000"','<circle cx="45.1" cy="42.5" r="31.5" fill="var(--logo-bg)"/><path fill="var(--logo-fg)"').replaceAll('fill="#000000"','fill="var(--logo-fg)"')
 if(process.env.NODE_ENV==='production' && !origin.startsWith('https://')) throw Error('Provide an HTTPS SITE_URL')
 const languages={en:['English','en_US'],uk:['Українська','uk_UA'],cs:['Čeština','cs_CZ'],sk:['Slovenčina','sk_SK'],pl:['Polski','pl_PL']}
 const langs=Object.fromEntries(Object.entries(languages).filter(([k])=>['en','uk'].includes(k)||existsSync('locales/'+k+'.json')).map(([k,[name]])=>[k,name]))
@@ -105,12 +106,12 @@ ${locales.map(k=>`<a lang="${k}" hreflang="${k}" href="${route(k)}" ${k===lang?'
 </div></div></header>
 <main id="main">
 <div class="hero"><div class="wrap split">
-<div class="lead"><div class="eyebrow"><img alt="" width="24" height="24" src="${asset('evo.svg')}">${t.eyebrow}</div>
+<div class="lead"><div class="eyebrow">${evoLogo(24)}${t.eyebrow}</div>
 <h1>${t.headline} <em>${t.accent}</em></h1><p>${t.intro}</p>
 <div class="actions"><a class="btn primary" href="#integrations">${t.explore} ${icon('arrow')}</a><a class="btn" href="#demos">${icon('play',18)}${t.try}</a></div></div>
 ${board(t)}</div></div>
 <section id="evolution"><div class="wrap evolution-intro">
-<img src="${asset('evo.svg')}" width="72" height="72" alt="">
+${evoLogo(72)}
 <div><h2>${t.evolution.title}</h2><p>${t.evolution.description}</p>
 <div class="links">${link('https://evo.im/',t.evolution.website)}${link('https://github.com/evolution-cms/evolution',t.evolution.source)}${link('https://evo.im/team.html',t.evolution.team)}</div></div>
 </div></section>
