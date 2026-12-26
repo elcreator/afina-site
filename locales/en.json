@@ -230,6 +230,8 @@
     ]
   ],
   "matrix": "Capability comparison",
+  "dependencyExamples": "Example components",
+  "dependencyExternal": "External dependency",
   "matrixHint": "Each row describes the reviewed package. A capability may depend on another component, fall outside the package's role, be partially implemented or be unimplemented. Implementation does not establish production readiness.",
   "caps": {
     "checkout": "Checkout",
@@ -256,7 +258,7 @@
     "Unverified"
   ],
   "package": "Package",
-  "matrixNote": "Refund handling can include recording a notification, correcting a document, revoking access or restoring a balance. The document register stores issuer evidence. MCP indicates package-specific tools.",
+  "matrixNote": "Refund handling can include recording a notification, correcting a document, revoking access or restoring a balance. The document register stores issuer evidence. MCP indicates package-specific tools. Highlighted components are examples. Other compatible providers or consumers may be used.",
   "demoTitle": "Try both demos locally",
   "demoIntro": "Use Docker with Compose v2 and network access to GitHub, Packagist and Docker Hub. On Windows run the scripts in Git Bash. The first run builds, seeds and verifies the site and prints local sign-ins. Both demos use simulated payments.",
   "shop": [

@@ -4,6 +4,7 @@ import {icon,board,badge} from './art.js'
 
 const json=(file,reviver)=>JSON.parse(readFileSync(file,'utf8'),reviver)
 const catalog=json('data/catalog.json')
+const dependencies=json('data/dependencies.json')
 const sources=json('data/sources.json')
 const meta=json('data/metadata.json')
 const site=new URL(process.env.SITE_URL || 'http://localhost:8640')
@@ -149,9 +150,11 @@ ${board(t)}</div></div>
 <section id="matrix"><div class="wrap"><h2>${t.matrix}</h2><p>${t.matrixHint}</p>
 <div class="legend">${symbols.slice(0,5).map((s,i)=>`<span><b class="s${i}">${s}</b> ${t.states[i]}</span>`).join('')}</div>
 <div class="scroll"><table aria-label="${t.matrix}"><thead><tr><th scope="col">${t.package}</th>${Object.values(t.caps).map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead>
-<tbody>${packages.map(n=>`<tr><th scope="row"><a href="#${n}">${n}</a></th>${Object.keys(t.caps).map(k=>{
+<tbody>${packages.map(n=>`<tr><th scope="row"><a data-dependency-target="${n}" href="#${n}">${n}</a>${n==='aVoucher'?`<span class="external-dependency">${t.dependencyExternal} <a data-dependency-target="sCommerce" href="https://github.com/Seiger/sCommerce" target="_blank" rel="noopener noreferrer">sCommerce</a></span>`:''}</th>${Object.keys(t.caps).map(k=>{
  const i=state(catalog[n],k)
- return `<td class="s${i}" title="${t.states[i]}" data-label="${t.caps[k]}"><span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span></td>`
+ const names=dependencies[n]?.[k]
+ const label=names?`${t.caps[k]} · ${t.states[i]} · ${t.dependencyExamples}: ${names.join(', ')}`:''
+ return `<td class="s${i}" title="${names?label:t.states[i]}" data-label="${t.caps[k]}">${names?`<button class="dependency-trigger" data-dependencies="${names.join(' ')}" data-examples="${t.dependencyExamples}: ${names.join(', ')}" aria-label="${label}">${symbols[i]}</button>`:`<span aria-hidden="true">${symbols[i]}</span><span class="sr">${t.states[i]}</span>`}</td>`
 }).join('')}</tr>`).join('')}</tbody></table></div><p>${t.matrixNote}</p></div></section>
 <section><div class="wrap pair"><div><h2>${t.partners}</h2><p>${t.partnerCopy}</p>${link(topic,t.repositories)}</div>
 <div><h2>${t.contribute}</h2><p>${t.contributeCopy}</p><p>${t.security}</p><div class="links">${link(doc('aFina','CONTRIBUTING.md'),t.guide)}${link(doc('aFina','SECURITY.md'),t.policy)}${link(gh('aFina')+'/issues',t.issues)}</div></div></div></section>

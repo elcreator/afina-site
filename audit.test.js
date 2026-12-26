@@ -7,6 +7,7 @@ const read = file => JSON.parse(readFileSync(file, 'utf8'))
 const catalog = read('data/catalog.json')
 const sources = read('data/sources.json')
 const evidence = read('data/evidence.json')
+const dependencies = read('data/dependencies.json')
 const packages = Object.keys(catalog).filter(name => sources[name].composer)
 const columns = Object.keys(read('locales/en.json').caps)
 const providers = (cap, level = 'yes') => packages.filter(name => catalog[name][level]?.includes(cap)).sort()
@@ -26,6 +27,21 @@ test('only published Composer packages have capability rows and evidence', () =>
     assert.equal(evidence[name].length, 2)
     for (const path of evidence[name]) assert.match(path, /^[a-zA-Z0-9/]+$/)
   }
+})
+
+test('every dependency marker points to reviewed examples', () => {
+  for (const name of packages) {
+    const declared = catalog[name].requires || []
+    assert.deepEqual(Object.keys(dependencies[name] || {}).sort(), [...declared].sort())
+    for (const targets of Object.values(dependencies[name] || {})) {
+      assert.ok(targets.length)
+      assert.equal(new Set(targets).size, targets.length)
+      for (const target of targets) assert.ok(packages.includes(target) || target === 'sCommerce')
+    }
+  }
+  assert.deepEqual(dependencies.aFinaSubscriptions.checkout,['aFina','aFinaStripe'])
+  assert.deepEqual(dependencies.aFinaSubscriptions.access,['aPaywall'])
+  assert.deepEqual(dependencies.aVoucher.checkout,['aFina','sCommerce'])
 })
 
 test('checkout and provider refunds stay separate from reactions to payments', () => {
@@ -94,6 +110,12 @@ test('each locale renders the same ordered capabilities and source links', () =>
     }
     assert.doesNotMatch(page,/<(?:script|img|iframe)\b[^>]*\bsrc="(?:https?:)?\/\//i)
     assert.equal(page.match(/<td /g)?.length, packages.length * columns.length)
+    for (const caps of Object.values(dependencies)) {
+      for (const targets of Object.values(caps)) {
+        assert.ok(page.includes('data-dependencies="'+targets.join(' ')+'"'))
+        for (const target of targets) assert.ok(page.includes('data-dependency-target="'+target+'"'))
+      }
+    }
     for (const label of Object.values(t.caps)) {
       const escaped = label.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
       assert.equal(page.split('data-label="'+escaped+'"').length - 1, packages.length)

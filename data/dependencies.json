@@ -1,0 +1,17 @@
+{
+  "aFina": {
+    "checkout": ["aFinaStripe"],
+    "refunds": ["aFinaStripe"],
+    "recurring": ["aFinaStripe"],
+    "settlement": ["aFinaStripe"]
+  },
+  "aFinaSubscriptions": {
+    "checkout": ["aFina", "aFinaStripe"],
+    "refunds": ["aFina", "aFinaStripe"],
+    "recurring": ["aFina", "aFinaStripe"],
+    "access": ["aPaywall"]
+  },
+  "aVoucher": {
+    "checkout": ["aFina", "sCommerce"]
+  }
+}

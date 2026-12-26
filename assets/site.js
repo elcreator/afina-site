@@ -88,6 +88,54 @@ for (const a of all('.board a,table a')) a.onclick = () => {
   if (location.hash === a.hash) reveal(a.hash)
 }
 reveal(location.hash)
+const dependencyTriggers = all('.dependency-trigger')
+const dependencyTargets = all('[data-dependency-target]')
+let dependencyHover = null
+let dependencyFocus = null
+let dependencyTap = null
+let dependencyTimer
+let dependencyInput = 'keyboard'
+function showDependencies() {
+  const active = dependencyTap || dependencyHover || dependencyFocus
+  const names = active ? active.dataset.dependencies.split(' ') : []
+  for (const target of dependencyTargets) target.classList.toggle('dependency-highlight',names.includes(target.dataset.dependencyTarget))
+  for (const trigger of dependencyTriggers) trigger.classList.toggle('dependency-tapped',trigger===dependencyTap)
+}
+document.addEventListener('pointerdown',event=>{dependencyInput=event.pointerType})
+document.addEventListener('keydown',()=>{dependencyInput='keyboard'})
+for (const trigger of dependencyTriggers) {
+  trigger.addEventListener('pointerenter',event=>{
+    if(event.pointerType==='touch') return
+    clearTimeout(dependencyTimer)
+    dependencyTap=null
+    dependencyHover=trigger
+    showDependencies()
+  })
+  trigger.addEventListener('pointerleave',event=>{
+    if(event.pointerType==='touch') return
+    if(dependencyHover===trigger) dependencyHover=null
+    showDependencies()
+  })
+  trigger.addEventListener('focus',()=>{
+    if(dependencyInput==='keyboard') {
+      dependencyFocus=trigger
+      showDependencies()
+    }
+  })
+  trigger.addEventListener('blur',()=>{
+    if(dependencyFocus===trigger) dependencyFocus=null
+    showDependencies()
+  })
+  trigger.addEventListener('click',()=>{
+    if(dependencyInput!=='touch') return
+    clearTimeout(dependencyTimer)
+    dependencyHover=null
+    dependencyFocus=null
+    dependencyTap=trigger
+    showDependencies()
+    dependencyTimer=setTimeout(()=>{dependencyTap=null;showDependencies()},2000)
+  })
+}
 const backToTop = one('.back-to-top')
 function updateBackToTop() {
   backToTop.hidden = window.scrollY < 300

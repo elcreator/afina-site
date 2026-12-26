@@ -30,6 +30,8 @@ for(const url of urls){
     local++
    }
   }
+ }else if(hostname==='github.com'&&owner==='Seiger'&&name==='sCommerce'){
+  assert.equal(pathname,'/Seiger/sCommerce')
  }else if(hostname==='github.com'&&owner==='evolution-cms'&&name==='evolution'){
   assert.equal(pathname,'/evolution-cms/evolution')
  }else if(hostname==='evo.im'){
